@@ -231,3 +231,31 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
 .lichsoma-speaker-stage-css-editor .CodeMirror-cursor {
     border-left-color: var(--lss-ui-text);
 }
+
+/* Native button skins reset inherited tokens locally. Owned editor controls
+ * must retain the Stage palette even when the core application skin is light. */
+body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+.window-content :is(button, a.button) {
+    --button-background-color: var(--lss-theme-control);
+    --button-text-color: var(--lss-theme-text);
+    --button-border-color: var(--lss-theme-border);
+    --button-hover-background-color: var(--lss-theme-hover);
+    --button-hover-text-color: var(--lss-theme-highlight);
+    --button-hover-border-color: var(--lss-theme-accent);
+    --button-focus-outline-color: var(--lss-theme-accent);
+}
+body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+.window-content :is(button, a.button):is(.plain, .inline-control):not(.ui-control) {
+    --button-background-color: transparent;
+    --button-border-color: transparent;
+    --button-hover-background-color: transparent;
+    --button-hover-border-color: transparent;
+}
+body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+.window-content :is(button, a.button):is(:disabled, [aria-disabled="true"]) {
+    --button-text-color: var(--lss-theme-muted);
+    --button-hover-text-color: var(--lss-theme-muted);
+}
