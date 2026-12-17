@@ -208,9 +208,34 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
 body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
 :is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(input, select, textarea) {
+    --input-background-color: var(--lss-ui-input-bg);
+    --input-text-color: var(--lss-ui-text);
+    --input-focus-text-color: var(--lss-ui-text);
+    --input-placeholder-color: color-mix(in srgb, var(--lss-ui-muted) 75%, var(--lss-ui-text));
+    --input-focus-outline-color: var(--lss-ui-accent);
+    --color-select-option-bg: var(--lss-ui-input-bg);
     background: var(--lss-ui-input-bg);
     color: var(--lss-ui-text);
+    caret-color: var(--lss-ui-text);
     border-color: var(--lss-ui-border);
+    color-scheme: var(--lss-theme-scheme);
+}
+body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+.window-content :is(input, textarea)::placeholder {
+    color: var(--input-placeholder-color);
+    opacity: 1;
+}
+body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+.window-content :is(option, optgroup) {
+    background: var(--lss-ui-input-bg);
+    color: var(--lss-ui-text);
+}
+body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+.window-content :is(option, optgroup):disabled {
+    color: var(--lss-ui-muted);
 }
 body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
 .application.lichsoma-standing-manager-app .window-content .lichsoma-standing-manager-actions button.lichsoma-standing-save-action {
