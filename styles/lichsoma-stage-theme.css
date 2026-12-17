@@ -5,6 +5,8 @@ body.lichsoma-speaker-theme-dark-simple {
     --lss-theme-surface: #242129;
     --lss-theme-control: #302b36;
     --lss-theme-text: #e8e5df;
+    --lss-theme-value: #e8e5df;
+    --lss-theme-placeholder: #9b939f;
     --lss-theme-muted: #aba398;
     --lss-theme-border: #45424c;
     --lss-theme-accent: #b59b76;
@@ -26,6 +28,8 @@ body.lichsoma-speaker-theme-simple-light {
     --lss-theme-surface: var(--speaker-light-control, #d9dce1);
     --lss-theme-control: var(--speaker-light-control, #d9dce1);
     --lss-theme-text: var(--speaker-light-text, #262a32);
+    --lss-theme-value: #171b24;
+    --lss-theme-placeholder: #55566c;
     --lss-theme-muted: var(--speaker-light-muted, #626b78);
     --lss-theme-border: var(--speaker-light-border, #929ba8);
     --lss-theme-accent: #526d8c;
@@ -48,6 +52,8 @@ body.lichsoma-speaker-theme-retro-terminal {
     --lss-theme-surface: #0d1b15;
     --lss-theme-control: #0d1b15;
     --lss-theme-text: var(--speaker-terminal-fg, #8fffc7);
+    --lss-theme-value: var(--speaker-terminal-fg, #8fffc7);
+    --lss-theme-placeholder: #5b9f83;
     --lss-theme-muted: var(--speaker-terminal-muted, #6cb99a);
     --lss-theme-border: var(--speaker-terminal-border, rgba(143, 255, 199, 0.3));
     --lss-theme-accent: var(--speaker-terminal-fg, #8fffc7);
@@ -69,6 +75,8 @@ body.lichsoma-speaker-theme-terminal-red {
     --lss-theme-surface: #210e0e;
     --lss-theme-control: #210e0e;
     --lss-theme-text: var(--speaker-terminal-fg, #ff9b9b);
+    --lss-theme-value: #ffb8b8;
+    --lss-theme-placeholder: #b96d75;
     --lss-theme-muted: var(--speaker-terminal-muted, #c57878);
     --lss-theme-border: var(--speaker-terminal-border, rgba(255, 155, 155, 0.3));
     --lss-theme-accent: var(--speaker-terminal-fg, #ff9b9b);
@@ -209,14 +217,14 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
 :is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(input, select, textarea) {
     --input-background-color: var(--lss-ui-input-bg);
-    --input-text-color: var(--lss-ui-text);
-    --input-focus-text-color: var(--lss-ui-text);
-    --input-placeholder-color: color-mix(in srgb, var(--lss-ui-muted) 75%, var(--lss-ui-text));
+    --input-text-color: var(--lss-theme-value);
+    --input-focus-text-color: var(--lss-theme-value);
+    --input-placeholder-color: var(--lss-theme-placeholder);
     --input-focus-outline-color: var(--lss-ui-accent);
     --color-select-option-bg: var(--lss-ui-input-bg);
     background: var(--lss-ui-input-bg);
-    color: var(--lss-ui-text);
-    caret-color: var(--lss-ui-text);
+    color: var(--lss-theme-value);
+    caret-color: var(--lss-theme-value);
     border-color: var(--lss-ui-border);
     color-scheme: var(--lss-theme-scheme);
 }
@@ -230,7 +238,7 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
 :is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(option, optgroup) {
     background: var(--lss-ui-input-bg);
-    color: var(--lss-ui-text);
+    color: var(--lss-theme-value);
 }
 body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
 :is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
