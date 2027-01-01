@@ -1,3 +1,4 @@
+import { formatFonts } from '../../lichsoma-speaker-selector/scripts/lichsoma-font-profiles.js';
 /** overlay: methods are attached to SpeakerStage; this is the shared stage controller. */
 import { safeStageImageSource } from './lichsoma-stage-dialogue.js';
 
@@ -86,6 +87,7 @@ export const stageOverlayMethods = {
         image.alt = String(actorData.name ?? '');
         const name = document.createElement('div'); name.className = 'character-name';
         name.textContent = String(actorData.name ?? '');
+        formatFonts(name,true);
         portrait.appendChild(image); character.append(portrait, name); wrapper.appendChild(character);
         return wrapper;
     },
@@ -163,11 +165,26 @@ export const stageOverlayMethods = {
     },
 
     /** 오버레이는 전체 화면; 캐릭터 영역 너비용 --sidebar-width만 갱신 */
+    _measureStageSpace(el) {
+        const layer = el.querySelector('.stage-characters-container');
+        if (!layer) return;
+        const bounds = el.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const scale = el.offsetWidth / bounds.width;
+        const input = document.querySelector('#chat-notifications .chat-input, #chat-notifications #chat-message');
+        const inputBox = input?.getBoundingClientRect();
+        const right = inputBox?.width && inputBox.left > bounds.left + bounds.width * .38
+            ? Math.max(0, bounds.right - inputBox.left + 8) : 0;
+        const value = Math.ceil(right * scale) + 'px';
+        if (layer.style.getPropertyValue('--lss-chat-right') !== value) layer.style.setProperty('--lss-chat-right', value);
+    },
+
     _syncStageOverlaySidebarVar() {
         const overlay = $('#lichsoma-stage-overlay');
         if (overlay.length) {
             const sidebarWidth = this._getSidebarWidthPx();
-            overlay.css('--sidebar-width', `${sidebarWidth}px`);
+            overlay.css('--sidebar-width', sidebarWidth + 'px');
+            this._measureStageSpace(overlay[0]);
         }
         Hooks.callAll('lichsomaSpeakerStageLayout');
     },
@@ -187,20 +204,12 @@ export const stageOverlayMethods = {
         overlay.removeClass('lichsoma-stage-overlay--stage-controls-visible lichsoma-stage-overlay--entering');
         overlay.addClass('lichsoma-stage-overlay--leaving');
 
-        // The stage is already logically off at this point. Release external HUD locks immediately,
-        // while keeping only the visual stage overlay fade-out running.
-        this._releaseCainAlterHudLocks();
-        this._syncExternalHudIntegrationClasses();
-        this._scheduleExternalHudIntegrationSync();
-
         if (this._stageOverlayHideTimer) clearTimeout(this._stageOverlayHideTimer);
         this._stageOverlayHideTimer = setTimeout(() => {
             this._stageOverlayHideTimer = null;
             overlay.addClass('hidden');
             overlay.removeClass('lichsoma-stage-overlay--leaving');
-            this._releaseCainAlterHudLocks();
             this._syncExternalHudIntegrationClasses();
-            this._scheduleExternalHudIntegrationSync();
         }, 520);
         // DOM은 유지하여 다시 켤 때 슬라이드 인 애니메이션이 반복되지 않도록 함
     },
@@ -248,6 +257,7 @@ export const stageOverlayMethods = {
 
         const removeTimer = setTimeout(() => {
             wrapper.remove();
+            this._scheduleExternalHudIntegrationSync();
             this._standingExitTimers.delete(key);
         }, 720);
 
@@ -269,6 +279,7 @@ export const stageOverlayMethods = {
             this._standingDialogueExitTimer = null;
             container.children('.stage-standing-dialogue-region').remove();
             container.children('.stage-standing-actor-layer').empty();
+            this._scheduleExternalHudIntegrationSync();
             container.children('.stage-character-wrapper').remove();
             container[0]?.style.setProperty('--stage-standing-count', '0');
             container[0]?.style.setProperty('--stage-standing-gm-count', '0');
@@ -282,5 +293,6 @@ export const stageOverlayMethods = {
         this._syncStageOverlaySidebarVar();
         this._applyStageModeClass();
         this._updateStandingStageOverlay();
+        this._syncExternalHudIntegrationClasses();
     },
 };

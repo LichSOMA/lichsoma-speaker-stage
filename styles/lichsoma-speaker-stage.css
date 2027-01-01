@@ -13,7 +13,6 @@
     .lichsoma-speaker-selector .player-stage-toggle-btn,
     .window-header .lichsoma-standing-manage-btn,
     .lichsoma-standing-manager-app,
-    .lichsoma-stage-background-setting-app,
     .lichsoma-speaker-stage-css-editor
 ) {
     --lss-dialogue-bg: rgba(0, 0, 0, 0.85);
@@ -36,14 +35,6 @@
     --lss-sheet-header-text: #f0f0e0;
     --lss-sheet-header-glow-strong: rgba(255, 196, 64, 0.95);
     --lss-sheet-header-glow-soft: rgba(200, 140, 40, 0.65);
-    --lss-background-accent: #ffbb00;
-    --lss-background-danger: #dc3545;
-    --lss-background-drag-glow: rgba(255, 187, 0, 0.45);
-    --lss-background-active-glow: rgba(255, 187, 0, 0.35);
-    --lss-background-control-bg: rgba(0, 0, 0, 0.55);
-    --lss-background-control-hover-bg: rgba(0, 0, 0, 0.75);
-    --lss-background-image-text: #fff;
-    --lss-background-delete-bg: rgba(255, 255, 255, 0.5);
 
     --lss-control-size: 32px;
     --lss-backstage-portrait-size: 30px;
@@ -60,10 +51,6 @@
     --lss-code-font: "Courier New", monospace;
     --lss-code-size: 13px;
     --lss-code-min-height: 400px;
-    --lss-background-control-size: 28px;
-    --lss-background-control-inset: 24px;
-    --lss-background-controls-width: 360px;
-    --lss-background-mini-width: 480px;
     /* Mask white is alpha coverage, not a theme foreground color. */
     --lss-portrait-mask: linear-gradient(to top, transparent 0%, #fff 5%),
         linear-gradient(to right, transparent 0%, #fff 5%, #fff 95%, transparent 100%);

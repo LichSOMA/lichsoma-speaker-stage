@@ -11,7 +11,7 @@ import { stageOverlayMethods } from './lichsoma-stage-overlay.js';
 import { stagePortraitsMethods } from './lichsoma-stage-portraits.js';
 import { stageChatMethods } from './lichsoma-stage-chat.js';
 import { createStandingManagerApp } from './lichsoma-stage-standing-manager.js';
-import { createStageWebfontEditors } from './lichsoma-stage-webfont-editor.js';
+import { applyStageFonts } from './lichsoma-stage-webfont-editor.js';
 
 export class SpeakerStage {
     /** Speaker Selector와 동일한 설정 네임스페이스·키 (등록 스피커 그리드) */
@@ -19,10 +19,6 @@ export class SpeakerStage {
     static SELECTOR_SETTING_ACTOR_GRID = 'actorGridActors';
 
     static MODULE_ID = 'lichsoma-speaker-stage';
-    static SETTINGS = {
-        CHARACTER_NAME_WEBFONT_CSS: 'characterNameWebfontCSS',
-        DIALOGUE_WEBFONT_CSS: 'dialogueWebfontCSS'
-    };
     static _isRenderingBackstage = false;
     static _stageActive = false;
     static _gmStageActive = false; // GM의 스테이지 ON 상태(플레이어 표시용)
@@ -150,7 +146,6 @@ for (const methods of [
 }
 SpeakerStage.applications = {
     LichsomaStandingManagerApp: createStandingManagerApp(SpeakerStage),
-    ...createStageWebfontEditors(SpeakerStage)
 };
 
 // Hooks 등록
@@ -159,15 +154,7 @@ Hooks.once('init', () => {
 });
 
 Hooks.once('ready', () => {
-    const dialogueWebfontCSS = game.settings.get(SpeakerStage.MODULE_ID, SpeakerStage.SETTINGS.DIALOGUE_WEBFONT_CSS);
-    const dialogueFontSize = game.settings.get(SpeakerStage.MODULE_ID, 'dialogueFontSize');
-    const characterNameWebfontCSS = game.settings.get(SpeakerStage.MODULE_ID, SpeakerStage.SETTINGS.CHARACTER_NAME_WEBFONT_CSS);
-    const characterNameFontSize = game.settings.get(SpeakerStage.MODULE_ID, 'characterNameFontSize');
-
-    SpeakerStage._updateDialogueWebfontCSS(dialogueWebfontCSS);
-    SpeakerStage._updateDialogueFontSize(dialogueFontSize);
-    SpeakerStage._updateCharacterNameWebfontCSS(characterNameWebfontCSS);
-    SpeakerStage._updateCharacterNameFontSize(characterNameFontSize);
+    applyStageFonts();
     
     if (game.user.isGM) {
         // GM: 백스테이지 설정

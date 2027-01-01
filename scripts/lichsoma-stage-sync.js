@@ -19,6 +19,7 @@ export const stageSyncMethods = {
     _getSyncPacketStream(data) {
         switch (data.action) {
             case 'updateStage': return `state:${data.userId}`;
+            case 'landingBackdrop': return 'landingBackdrop';
             case 'updateGMStage': return `control:${data.userId}`;
             case 'requestGMStage': return `controlRequest:${data.userId}`;
             case 'updateActorEmotion': return `emotion:${data.actorId}:${data.placementId}`;

@@ -62,7 +62,6 @@ export const stagePortraitsMethods = {
         if (!imageElement) return;
 
         const currentSrc = imageElement.getAttribute?.('src') || '';
-        if (currentSrc === newSrc) return;
 
         const fadeClass = options.fadeClass || 'lichsoma-stage-portrait-fading';
         const fadeOutMs = Number.isFinite(options.fadeOutMs) ? options.fadeOutMs : 320;
@@ -70,8 +69,15 @@ export const stagePortraitsMethods = {
 
         const previousTimers = this._portraitFadeTimers.get(imageElement);
         if (previousTimers) {
-            previousTimers.forEach((timerId) => clearTimeout(timerId));
+            if (previousTimers.src === newSrc && options.fade !== false) return;
+            clearTimeout(previousTimers.timer);
             this._portraitFadeTimers.delete(imageElement);
+        }
+
+        if (currentSrc === newSrc || options.fade === false) {
+            imageElement.classList.remove(fadeClass);
+            if (currentSrc !== newSrc) imageElement.setAttribute('src', newSrc);
+            return;
         }
 
         const finish = () => {
@@ -83,12 +89,25 @@ export const stagePortraitsMethods = {
             imageElement.setAttribute('src', safeStageImageSource(newSrc));
 
             const fadeInTimer = setTimeout(finish, fadeInDelayMs);
-            this._portraitFadeTimers.set(imageElement, [fadeInTimer]);
+            this._portraitFadeTimers.set(imageElement, { src: newSrc, timer: fadeInTimer });
         };
 
-        imageElement.classList.add(fadeClass);
-        const swapTimer = setTimeout(swap, fadeOutMs);
-        this._portraitFadeTimers.set(imageElement, [swapTimer]);
+        const pending = { src:newSrc, timer:null };
+        this._portraitFadeTimers.set(imageElement, pending);
+        imageElement.classList.remove(fadeClass);
+        const begin = () => {
+            if (this._portraitFadeTimers.get(imageElement) !== pending) return;
+            imageElement.classList.add(fadeClass);
+            pending.timer = setTimeout(swap, fadeOutMs);
+        };
+        if (typeof Image === 'undefined') return begin();
+        // Keep the old portrait visible until the replacement is decoded.
+        const probe = new Image();
+        probe.decoding = 'async';
+        probe.src = newSrc;
+        probe.decode().then(begin, () => {
+            if (this._portraitFadeTimers.get(imageElement) === pending) this._portraitFadeTimers.delete(imageElement);
+        });
     },
 
     _updateStagePortraitElement(actorId, src, { fade = true } = {}) {
@@ -96,8 +115,7 @@ export const stagePortraitsMethods = {
         const image = document.querySelector(`#lichsoma-stage-overlay .stage-character-wrapper[data-actor-id="${actorId}"] .stage-character-portrait img`);
         if (!image) return;
 
-        if (fade) this._swapImageWithFade(image, src);
-        else image.setAttribute('src', safeStageImageSource(src));
+        this._swapImageWithFade(image, src, { fade });
     },
 
     _updateBackstagePortraitElement(actorId, src, { fade = true } = {}) {
@@ -106,8 +124,7 @@ export const stagePortraitsMethods = {
         const image = document.querySelector(`.lichsoma-speaker-backstage-container .actor-portrait[data-actor-id="${actorId}"] img`);
         if (!image) return;
 
-        if (fade) this._swapImageWithFade(image, src);
-        else image.setAttribute('src', safeStageImageSource(src));
+        this._swapImageWithFade(image, src, { fade });
     },
 
     _updateActorEmotionOnStage(actorId, options = {}) {
@@ -117,7 +134,7 @@ export const stagePortraitsMethods = {
         const remembered = actorData?.emotionId ? {emotionId:actorData.emotionId,emotionPortrait:actorData.emotionPortrait} : null;
         const emotionData = this._getActorEmotionData(actorId, options.useStageEmotion ? remembered : options.emotion);
         if (!emotionData?.img) return false;
-        if (options.useStageEmotion && actorData) emotionData.emotionUserId = actorData.emotionUserId;
+        if (options.useStageEmotion && actorData && emotionData.emotionId) emotionData.emotionUserId = actorData.emotionUserId;
         let changed = false;
 
         if (actorData) {
@@ -184,14 +201,16 @@ export const stagePortraitsMethods = {
         if (!this._recordSyncPacket(data) || this._compareSyncStamps(data.stamp,current.emotionStamp) <= 0) return;
         for (const key of ['img','emotionId','emotionPortrait','emotionUserId','isStandingImage']) current[key] = data[key];
         current.emotionStamp = {...data.stamp};
+        const actor = game.actors.get(data.actorId);
+        if (actor && (game.user.isGM || actor.isOwner)) {
+            this.ActorEmotions?.syncSharedEmotion?.(actor, current.emotionId);
+        }
         this._updateStageOverlay();
         if (game.user.isGM) this._updateBackstagePortraits({fade:true});
     },
 
     // 스테이지의 모든 액터 이미지 업데이트
     _updateStageActorImages() {
-        const overlay = $('#lichsoma-stage-overlay');
-        if (!overlay.length && !game.user?.isGM) return;
 
         this._activeActors.forEach((actorData, actorId) => {
             // Shared document edits use the staged emotion, never this viewer's
@@ -221,11 +240,7 @@ export const stagePortraitsMethods = {
                 const img = this._activeActors.get(actorId)?.img || this._getActorImage(actorId);
                 if (img) {
                     const image = $(element).find('img');
-                    const currentImg = image.attr('src');
-                    if (currentImg !== img) {
-                        if (options.fade === false) image.attr('src', safeStageImageSource(img));
-                        else this._swapImageWithFade(image, img);
-                    }
+                    this._swapImageWithFade(image, img, options);
                 }
             }
         });
@@ -247,7 +262,9 @@ export const stagePortraitsMethods = {
 
         // Dialog 닫힘 감지 (감정 선택 다이얼로그) — 구버전/이벤트 누락 폴백
         Hooks.on('closeDialog', (dialog) => {
-            if (dialog?.data?.title && dialog.data.title.includes('감정')) {
+            const title = dialog?.data?.title;
+            if (typeof title === 'string' && ['SelectTitle', 'Manage', 'Label'].some(key =>
+                title.includes(game.i18n.localize('SPEAKERSELECTOR.Emotion.' + key)))) {
                 setTimeout(() => {
                     this._updateStageActorImages();
                 }, 100);
@@ -256,9 +273,12 @@ export const stagePortraitsMethods = {
 
         // 액터 업데이트 감지 (감정 관리 창에서 저장)
         Hooks.on('updateActor', (actor, changes) => {
-            const selectorEmotionChanged = !!(changes.system?.emotions || changes.flags?.[this.SELECTOR_MODULE_ID]?.emotions);
-            const standingChanged = !!changes.flags?.[this.MODULE_ID]?.[this.STANDING_FLAG];
-            if (selectorEmotionChanged || standingChanged) {
+            const touched = (obj, key) => Object.hasOwn(obj ?? {}, key) || Object.hasOwn(obj ?? {}, '-=' + key);
+            const selectorEmotionChanged = touched(changes.system, 'emotions')
+                || touched(changes.flags?.[this.SELECTOR_MODULE_ID], 'emotions')
+                || touched(changes.flags?.[this.SELECTOR_MODULE_ID], this.ActorEmotions.EMOTIONS_USE_MODULE_FLAG);
+            const standingChanged = touched(changes.flags?.[this.MODULE_ID], this.STANDING_FLAG);
+            if (selectorEmotionChanged || standingChanged || touched(changes, 'img')) {
                 setTimeout(async () => {
                     if (selectorEmotionChanged) {
                         await this._pruneActorStandingEmotionOrphans(actor);

@@ -1,3 +1,4 @@
+import { formatFonts } from '../../lichsoma-speaker-selector/scripts/lichsoma-font-profiles.js';
 /** standing: methods are attached to SpeakerStage; this is the shared stage controller. */
 
 export const stageStandingMethods = {
@@ -165,7 +166,7 @@ export const stageStandingMethods = {
         return {
             emotionId,
             emotionName: current.name || emotion.emotionName || null,
-            emotionPortrait: current.portrait || emotion.emotionPortrait || null
+            emotionPortrait: current.portrait || null
         };
     },
 
@@ -209,21 +210,28 @@ export const stageStandingMethods = {
         };
     },
 
+    async _saveActorStandings(actor, defaultPath, emotions) {
+        const previous = actor.getFlag(this.MODULE_ID, this.STANDING_FLAG);
+        const patch = { ...emotions };
+        for (const id of Object.keys(previous?.emotions ?? {})) {
+            if (!Object.hasOwn(emotions, id)) patch['-=' + id] = null;
+        }
+        const flags = defaultPath || Object.keys(emotions).length
+            ? { [this.STANDING_FLAG]: { default: defaultPath, emotions: patch } }
+            : { ['-=' + this.STANDING_FLAG]: null };
+        const result = await actor.update({ flags: { [this.MODULE_ID]: flags } });
+        if (!result) throw new Error('Standing update cancelled');
+        Hooks.callAll('lichsomaSpeakerStageStandingsUpdated', actor);
+    },
+
     async _pruneActorStandingEmotionOrphans(actor) {
-        if (!actor || !game.user?.isGM) return false;
+        if (!actor || !this._isPrimaryGM()) return false;
 
         const sanitized = this._sanitizeActorStandings(actor);
         if (!sanitized.changed) return false;
 
         try {
-            await actor.unsetFlag(this.MODULE_ID, this.STANDING_FLAG);
-            if (sanitized.default || Object.keys(sanitized.emotions).length > 0) {
-                await actor.setFlag(this.MODULE_ID, this.STANDING_FLAG, {
-                    default: sanitized.default,
-                    emotions: sanitized.emotions
-                });
-            }
-            Hooks.callAll('lichsomaSpeakerStageStandingsUpdated', actor);
+            await this._saveActorStandings(actor, sanitized.default, sanitized.emotions);
             return true;
         } catch (error) {
             console.warn('LichSOMA Speaker Stage | 삭제된 감정의 스탠딩 정리 실패:', error);
@@ -573,7 +581,10 @@ export const stageStandingMethods = {
             const displayActorId = dialogueActorId || activeId;
             const dialogueActor = displayActorId ? this._activeActors.get(String(displayActorId)) : null;
             const nameEl = overlay.find(`.stage-standing-dialogue-region-${side} .stage-standing-dialogue-name`);
-            if (nameEl.length) nameEl.text(dialogueActor?.name || '');
+            if (nameEl.length) {
+                nameEl.text(dialogueActor?.name || '');
+                formatFonts(nameEl[0],true);
+            }
         }
     },
 
@@ -688,9 +699,7 @@ export const stageStandingMethods = {
             });
 
             const portraitImg = wrapper.find('.stage-character-portrait img');
-            if (portraitImg.attr('src') !== actorData.img) {
-                this._swapImageWithFade(portraitImg, actorData.img);
-            }
+            this._swapImageWithFade(portraitImg, actorData.img);
         });
 
         this._updateStandingFocus();

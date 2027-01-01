@@ -4,6 +4,8 @@ export const stageSocketMethods = {
     // 소켓 통신 설정
     setupSocket() {
         game.socket.on('module.lichsoma-speaker-stage', data => this._dispatchStagePacket(data));
+        Hooks.on('lichsomaLandingStageChanged', () => this._updateLandingButton());
+        Hooks.on('lichsomaLandingStageExit', () => this._setLandingBackdrop(''));
         // Socket reconnects can occur without a fresh Foundry user document.
         game.socket.on('connect', () => this._onPrimaryGMChanged({reconnected:true}));
         const refresh = (user, connected) => this._onPrimaryGMChanged({
@@ -17,6 +19,12 @@ export const stageSocketMethods = {
     _dispatchStagePacket(data) {
         if (!data || typeof data !== 'object' || Array.isArray(data)) return;
         switch (data.action) {
+            case 'landingBackdrop':
+                if (this._getSocketUser(data.userId)?.isGM && this._isSyncStamp(data.stamp)
+                    && typeof data.pageId === 'string' && data.pageId.length <= 256 && this._recordSyncPacket(data)) {
+                    this._applyLandingBackdrop(data.pageId);
+                }
+                return;
             case 'updateStage': return this._receiveStageState(data, {skipSenderCheck:this._syncReplaying});
             case 'updateGMStage': return this._receiveGMStageState(data);
             case 'requestSync': return this._handleSyncRequest(data);
@@ -283,6 +291,7 @@ export const stageSocketMethods = {
             userId: game.user.id,
             requestId: data.requestId,
             bootstrap,
+            landingBackdrop: this._landingBackdrop || '',
             gmStageActive: bootstrap ? this._gmStageActive : this._stageActive,
             controlIntentStamp:this._controlIntentStamp,
             activeStandingActorId: this._activeStandingActorId,
@@ -336,6 +345,7 @@ export const stageSocketMethods = {
         this._updatePlayerStageButtonIndicator();
         // 최초 동기화 응답만 전체 스냅샷으로 취급한다. 이후 GM 갱신은 GM 소유 영역만 교체한다.
         this._receiveStageState(data, { skipSenderCheck: true, fullSnapshot: true, bootstrap });
+        this._applyLandingBackdrop(typeof data.landingBackdrop === 'string' ? data.landingBackdrop : '');
         this._replaySyncPackets(pending);
         // A primary may have missed packets while loading/reconnecting. Re-send
         // only our unacknowledged operations, with the SAME stamp (idempotent).

@@ -17,6 +17,12 @@ export const stageBackstageMethods = {
     setupBackstage() {
         this._setupBackstageMutationObserver();
 
+        Hooks.on('updateUser', (user, changes) => {
+            if (game.user?.isGM && user.isGM && Object.hasOwn(changes, 'character')) {
+                this._scheduleBackstageRegistrySync('character');
+            }
+        });
+
         // 채팅 로그 렌더링 시 백스테이지 추가
         Hooks.on('renderChatLog', (app, html, data) => {
             this._renderBackstage(html);
@@ -75,7 +81,8 @@ export const stageBackstageMethods = {
             const sidebar = document.getElementById('sidebar');
             if (!sidebar) return;
             
-            const observer = new MutationObserver(() => {
+            const observer = new MutationObserver(records => {
+                if (records.every(({target}) => target.closest?.(".chat-log, .ProseMirror"))) return;
                 // speaker selector가 있고 필요한 버튼만 보충
                 // 스테이지 중앙 제어 ON이면 전구 버튼을 붙이지 않으므로, 전구만으로는 재렌더하지 않음(무한 루프 방지)
                 const selector = $('.lichsoma-speaker-selector');
@@ -307,6 +314,22 @@ export const stageBackstageMethods = {
             </div>
         `);
         
+        const landing = game.modules?.get('lichsoma-landing-page')?.api;
+        if (landing?.getStagePageId) {
+            const expand = $('<button type="button" class="backstage-expand-btn ui-control icon" hidden><i aria-hidden="true"></i></button>');
+            expand.on('click', () => {
+                const pageId = landing.getStagePageId();
+                if (!pageId) return;
+                if (this._landingBackdrop === pageId) return this._setLandingBackdrop('');
+                if (!this._stageActive) {
+                    this._toggleStage();
+                    backstageContainerHTML.find('.backstage-toggle-btn').attr('aria-pressed','true');
+                }
+                this._setLandingBackdrop(pageId);
+            });
+            backstageContainerHTML.find('.backstage-toggle-btn').before(expand);
+        }
+
         // 토글 버튼 이벤트 리스너
         backstageContainerHTML.find('.backstage-toggle-btn').on('click', (e) => {
             e.preventDefault();
@@ -337,6 +360,7 @@ export const stageBackstageMethods = {
         // lichsoma-speaker-selector 바로 다음에 삽입하고 order 설정
         try {
             speakerSelector.after(backstageContainerHTML);
+            this._updateLandingButton();
             
             // CSS order 속성 설정 (스피커 셀렉터가 order: 2를 사용하므로 백스테이지는 3)
             const insertedElement = backstageContainerHTML[0];
@@ -387,10 +411,10 @@ export const stageBackstageMethods = {
         const registeredSpeakers = [];
         
         try {
-            const actorIds = game.settings.get(
-                this.SELECTOR_MODULE_ID,
-                this.SELECTOR_SETTING_ACTOR_GRID
-            ) || [];
+            const actorIds = this._getRegisteredSpeakerIdSet() ?? new Set();
+            const assigned = game.user?.character;
+            const id = assigned?.id ?? assigned;
+            if (game.user?.isGM && id) actorIds.add(String(id));
             
             actorIds.forEach(actorId => {
                 const actor = game.actors.get(actorId);
@@ -472,7 +496,7 @@ export const stageBackstageMethods = {
             for (const mutation of mutations) {
                 const target = mutation.target;
                 if (!(target instanceof Element)) continue;
-                if (target.closest?.('.lichsoma-speaker-backstage-container')) continue;
+                if (target.closest?.('.lichsoma-speaker-backstage-container, .chat-log, .ProseMirror')) continue;
                 if (target.closest?.('.lichsoma-speaker-selector') || target.matches?.('.lichsoma-speaker-selector')) {
                     shouldSync = true;
                     break;
@@ -515,7 +539,13 @@ export const stageBackstageMethods = {
 
         const toRemove = [...this._activeActors.entries()]
             // 플레이어가 직접 올린 액터는 GM의 Speaker Selector 등록 목록과 무관하게 유지한다.
-            .filter(([, actorData]) => !this._isPlayerStandingActorData(actorData))
+            .filter(([id, actorData]) => {
+                const owner = this._getStageActorOwnerUser(actorData);
+                if (owner && !owner.isGM) return false;
+                // The selector always offers the placing GM's assigned character.
+                const assigned = owner?.character?.id ?? owner?.character;
+                return !assigned || String(assigned) !== String(id);
+            })
             .map(([id]) => id)
             .filter((id) => !allowed.has(String(id)));
         if (toRemove.length === 0) return false;
@@ -566,7 +596,7 @@ export const stageBackstageMethods = {
     // 액터 포트레잇 HTML 생성
     _generateActorPortraits(actors) {
         if (!actors || actors.length === 0) {
-            return '<div class="no-actors">(등록된 액터 없음)</div>';
+            return '<div class="no-actors">' + foundry.utils.escapeHTML(game.i18n.localize('SPEAKERSTAGE.Backstage.NoActors')) + '</div>';
         }
         const selectedActorId = this._getSelectedSpeakerActorId();
         
@@ -585,12 +615,39 @@ export const stageBackstageMethods = {
     },
 
     // 스테이지 토글 (개인 설정; 중앙 제어 시 플레이어는 GM만 제어)
+    _applyLandingBackdrop(pageId) {
+        if ((this._landingBackdrop || '') === pageId) return;
+        this._landingBackdrop = pageId;
+        game.modules?.get('lichsoma-landing-page')?.api?.setStagePage?.(pageId);
+        this._updateLandingButton();
+    },
+
+    _setLandingBackdrop(pageId) {
+        if (!game.user.isGM || (this._landingBackdrop || '') === pageId) return;
+        this._emitStagePacket({ action:'landingBackdrop', pageId });
+        this._applyLandingBackdrop(pageId);
+    },
+
+    _updateLandingButton() {
+        if (!game.user.isGM) return;
+        const button = document.querySelector('.lichsoma-speaker-backstage-container .backstage-expand-btn');
+        if (!button) return;
+        const pageId = game.modules?.get('lichsoma-landing-page')?.api?.getStagePageId?.();
+        const expanded = !!this._landingBackdrop && pageId === this._landingBackdrop;
+        button.hidden = !pageId;
+        button.setAttribute('aria-pressed', String(expanded));
+        button.title = game.i18n.localize(expanded ? 'LLP.stageCollapse' : 'LLP.stageExpand');
+        button.setAttribute('aria-label', button.title);
+        button.querySelector('i').className = expanded ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+    },
+
     _toggleStage() {
         if (!game.user?.isGM && this.isStageCentralControlEnabled()) {
             ui.notifications?.info(game.i18n.localize('SPEAKERSTAGE.Player.CentralControlNoToggle'));
             return;
         }
         this._stageActive = !this._stageActive;
+        if (!this._stageActive && game.user.isGM) this._setLandingBackdrop('');
         
         if (this._stageActive) {
             this._showStageOverlay();
@@ -622,20 +679,13 @@ export const stageBackstageMethods = {
             this._toggleSpeakerSelectionInSelector(actorId);
         } else {
             // 스테이지에 없으면 스테이지에 올리기
-            const emotion = this.ActorEmotions?.getSavedEmotion(actorId);
-            const actorImg = this._getActorImage(actorId, emotion) || actor.img;
-            const isStandingImage = this._isActorUsingStandingImage(actorId, emotion);
             this._activeActors.set(actorId, {
-                img: actorImg,
+                ...this._getActorEmotionData(actorId),
                 name: actor.name,
-                emotionId: emotion?.emotionId || null,
-                emotionPortrait: emotion?.emotionPortrait || null,
-                isStandingImage,
                 position: this._nextStagePosition(),
                 placementId: this._newStagePlacementId(),
                 dialogueVisible: true,
-                userId: game.user.id, // 액터를 올린 유저 ID
-                emotionUserId: emotion?.emotionId ? game.user.id : undefined // 감정이 있으면 현재 유저
+                userId: game.user.id
             });
             
             // 스피커 셀렉터 변경
@@ -665,20 +715,13 @@ export const stageBackstageMethods = {
         // 스테이지에 없으면 올리기 (이미 있으면 아무것도 하지 않음)
         if (!this._activeActors.has(actorId)) {
             // 새로운 액터를 스테이지에 올리기
-            const emotion = this.ActorEmotions?.getSavedEmotion(actorId);
-            const actorImg = this._getActorImage(actorId, emotion) || actor.img;
-            const isStandingImage = this._isActorUsingStandingImage(actorId, emotion);
             this._activeActors.set(actorId, {
-                img: actorImg,
+                ...this._getActorEmotionData(actorId),
                 name: actor.name,
-                emotionId: emotion?.emotionId || null,
-                emotionPortrait: emotion?.emotionPortrait || null,
-                isStandingImage,
                 position: this._nextStagePosition(),
                 placementId: this._newStagePlacementId(),
                 dialogueVisible: true,
-                userId: game.user.id, // 액터를 올린 유저 ID
-                emotionUserId: emotion?.emotionId ? game.user.id : undefined // 감정이 있으면 현재 유저
+                userId: game.user.id
             });
 
             // 플레이어 진영에서는 가장 최근에 스테이지에 올라온 액터를 우선 활성화한다.
@@ -710,20 +753,13 @@ export const stageBackstageMethods = {
             return;
         } else {
             // 새로운 액터를 스테이지에 올리기
-            const emotion = this.ActorEmotions?.getSavedEmotion(actorId);
-            const actorImg = this._getActorImage(actorId, emotion) || actor.img;
-            const isStandingImage = this._isActorUsingStandingImage(actorId, emotion);
             this._activeActors.set(actorId, {
-                img: actorImg,
+                ...this._getActorEmotionData(actorId),
                 name: actor.name,
-                emotionId: emotion?.emotionId || null,
-                emotionPortrait: emotion?.emotionPortrait || null,
-                isStandingImage,
                 position: this._nextStagePosition(),
                 placementId: this._newStagePlacementId(),
                 dialogueVisible: true,
-                userId: game.user.id, // 액터를 올린 유저 ID
-                emotionUserId: emotion?.emotionId ? game.user.id : undefined // 감정이 있으면 현재 유저
+                userId: game.user.id
             });
             
             // 스피커 셀렉터 변경

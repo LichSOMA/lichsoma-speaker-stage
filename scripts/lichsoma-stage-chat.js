@@ -1,3 +1,5 @@
+import { stripRuby } from '../../lichsoma-speaker-selector/scripts/lichsoma-ruby.js';
+import { formatFonts } from '../../lichsoma-speaker-selector/scripts/lichsoma-font-profiles.js';
 /** chat: methods are attached to SpeakerStage; this is the shared stage controller. */
 import { formatStageDialogue, buildStageTypingPlan, escapeStageHTML } from './lichsoma-stage-dialogue.js';
 
@@ -8,6 +10,9 @@ export const stageChatMethods = {
         if (element.closest?.('.app.window-app.actor, .application.actor, .actor.sheet, .item.sheet')) {
             return false;
         }
+
+        // Foundry 14 moves the editor out of the sidebar form for compact chat.
+        if (element.closest?.('#chat-notifications #chat-message, #chat-notifications .chat-input')) return true;
 
         const form = element.closest?.('#chat-form, .chat-form, form[data-application-part="chat-form"], form');
         if (!form) return false;
@@ -20,7 +25,9 @@ export const stageChatMethods = {
 
     _getChatInputTextFromElement(element) {
         const form = element?.closest?.('#chat-form, .chat-form, form[data-application-part="chat-form"], form') || null;
-        const input = form?.querySelector?.('textarea[name="message"], textarea, [contenteditable="true"]')
+        const input = element?.closest?.('[contenteditable="true"], textarea')
+            || element?.closest?.('#chat-message, .chat-input')?.querySelector?.('[contenteditable="true"], textarea')
+            || form?.querySelector?.('textarea[name="message"], textarea, [contenteditable="true"]')
             || (element?.matches?.('textarea, [contenteditable="true"]') ? element : null);
 
         if (!input) return '';
@@ -50,11 +57,7 @@ export const stageChatMethods = {
             value = fragment.textContent || '';
         }
 
-        return value
-            // Foundry /ic, /em 같은 직접 입력 명령은 원문 비교에서 명령어 부분만 제거
-            .replace(/^\s*\/[a-zA-Z]+\s+/, '')
-            // LichSOMA 루비 원문 [[텍스트|루비]]는 표시 텍스트 기준으로 비교
-            .replace(/\[\[([^|\]]+?)\|[^\]]+?\]\]/g, '$1')
+        return stripRuby(value.replace(/^\s*\/[a-zA-Z]+\s+/, ''))
             // 간단한 마크다운 기호 제거
             .replace(/\*\*\*([^*]+?)\*\*\*/g, '$1')
             .replace(/\*\*([^*]+?)\*\*/g, '$1')
@@ -290,7 +293,8 @@ export const stageChatMethods = {
         const dialogueContent = region.find('.stage-standing-dialogue-box .dialogue-content');
         if (!dialogueContent.length) return;
         const actorName = this._activeActors.get(actorKey)?.name || game.actors.get(actorKey)?.name || '';
-        region.find('.stage-standing-dialogue-name').text(actorName);
+        const name = region.find('.stage-standing-dialogue-name').text(actorName);
+        if (name?.[0]) formatFonts(name[0],true);
         
         // 마크다운과 루비를 안전한 DOM으로 한 번 구성한다.
         const formattedContent = this._processMessageText(content);

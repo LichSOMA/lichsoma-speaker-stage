@@ -90,7 +90,8 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    width: calc(100% - var(--sidebar-width, 300px));
+    width: calc(100% - max(var(--sidebar-width, 300px), var(--lss-chat-right, 0px)));
+    --lss-safe-bottom: var(--lss-standing-bottom);
     height: 100%;
     box-sizing: border-box;
     overflow: hidden;
@@ -123,7 +124,7 @@
     }
 }
 
-/* 개별 캐릭터 이미지 — 배경(.lichsoma-stage-background-img)보다 위에 그려지도록 명시 */
+/* 개별 캐릭터 이미지 */
 :where(#lichsoma-stage-overlay) .stage-character {
     position: relative;
     z-index: 1;

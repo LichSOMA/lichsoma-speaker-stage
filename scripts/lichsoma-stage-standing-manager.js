@@ -1,3 +1,4 @@
+import { createPanel, showPanel } from "./lichsoma-dialog.js";
 /** Inject the shared controller without importing the entry point back. */
 export function createStandingManagerApp(SpeakerStage) {
     class LichsomaStandingManagerApp extends LichsomaSpeakerStageCompat.ApplicationV2 {
@@ -12,7 +13,7 @@ export function createStandingManagerApp(SpeakerStage) {
             window: {
                 frame: true,
                 positioned: true,
-                title: '스탠딩 관리',
+                title: 'SPEAKERSTAGE.Standing.Manage',
                 resizable: true,
                 minimizable: false,
                 contentClasses: ['lichsoma-standing-manager-window-content']
@@ -38,6 +39,7 @@ export function createStandingManagerApp(SpeakerStage) {
     
         async _renderHTML(context, options) {
             const esc = foundry.utils.escapeHTML;
+            const label = key => esc(game.i18n.localize('SPEAKERSTAGE.Standing.' + key));
             const actor = this.actor;
             const standings = SpeakerStage._getActorStandings(actor);
             const emotions = SpeakerStage._getSelectorActorEmotions(actor);
@@ -57,13 +59,13 @@ export function createStandingManagerApp(SpeakerStage) {
                             <img src="${esc(standings.default || actor.img || 'icons/svg/mystery-man.svg')}" alt="${esc(actor.name)}" />
                             <div class="lichsoma-standing-manager-item-info">
                                 <label>${esc(game.i18n.localize('SPEAKERSTAGE.Standing.DefaultPath') || '기본 스탠딩 경로')}</label>
-                                <input type="text" class="lichsoma-standing-default-input" value="${esc(standings.default || '')}" placeholder="스탠딩 이미지 경로" />
+                                <input type="text" class="lichsoma-standing-default-input" value="${esc(standings.default || '')}" placeholder="${label('ImagePath')}" />
                             </div>
                             <div class="lichsoma-standing-manager-item-actions">
-                                <button type="button" class="lichsoma-standing-edit-image" title="이미지 선택">
+                                <button type="button" class="lichsoma-standing-edit-image" title="${label('Pick')}" aria-label="${label('Pick')}">
                                     <i class="fa-solid fa-image"></i>
                                 </button>
-                                <button type="button" class="lichsoma-standing-clear-image" title="비우기">
+                                <button type="button" class="lichsoma-standing-clear-image" title="${label('Clear')}" aria-label="${label('Clear')}">
                                     <i class="fa-solid fa-eraser"></i>
                                 </button>
                             </div>
@@ -80,14 +82,14 @@ export function createStandingManagerApp(SpeakerStage) {
                                     <div class="lichsoma-standing-manager-item" data-emotion-id="${esc(emotion.id)}">
                                         <img src="${esc(preview)}" alt="${esc(emotion.name)}" />
                                         <div class="lichsoma-standing-manager-item-info">
-                                            <label>${esc(emotion.name || '감정')}</label>
-                                            <input type="text" class="lichsoma-standing-emotion-input" value="${esc(value)}" placeholder="감정별 스탠딩 경로" />
+                                            <label>${emotion.name ? esc(emotion.name) : label('Emotion')}</label>
+                                            <input type="text" class="lichsoma-standing-emotion-input" value="${esc(value)}" placeholder="${label('EmotionPath')}" />
                                         </div>
                                         <div class="lichsoma-standing-manager-item-actions">
-                                            <button type="button" class="lichsoma-standing-edit-image" title="이미지 선택">
+                                            <button type="button" class="lichsoma-standing-edit-image" title="${label('Pick')}" aria-label="${label('Pick')}">
                                                 <i class="fa-solid fa-image"></i>
                                             </button>
-                                            <button type="button" class="lichsoma-standing-clear-image" title="비우기">
+                                            <button type="button" class="lichsoma-standing-clear-image" title="${label('Clear')}" aria-label="${label('Clear')}">
                                                 <i class="fa-solid fa-eraser"></i>
                                             </button>
                                         </div>
@@ -110,11 +112,43 @@ export function createStandingManagerApp(SpeakerStage) {
             if (target?.replaceChildren) target.replaceChildren(result);
         }
     
-        async _onFirstRender(context, options) {
+        async _onRender(context, options) {
             SpeakerStage._standingManagerApp = this;
             const root = LichsomaSpeakerStageCompat.asElement(this)?.querySelector('.lichsoma-standing-manager-app-inner');
             if (!root) return;
     
+            const refresh = () => {
+                const base = root.querySelector('.lichsoma-standing-default-input').value.trim();
+                const emotions = SpeakerStage._getSelectorActorEmotions(this.actor);
+                for (const row of root.querySelectorAll('.lichsoma-standing-manager-item')) {
+                    const img = row.querySelector('img'), input = row.querySelector('input');
+                    const path = input.value.trim() || base || emotions[row.dataset.emotionId]?.portrait || this.actor.img || 'icons/svg/mystery-man.svg';
+                    if (img.getAttribute('src') !== path) img.src = path;
+                    img.title = path;
+                }
+            };
+            for (const img of root.querySelectorAll('.lichsoma-standing-manager-item img')) {
+                img.decoding = 'async';
+                img.tabIndex = 0;
+                img.setAttribute('role','button');
+                const enlarge = () => {
+                    const modal = createPanel();
+                    modal.className = 'lichsoma-standing-preview';
+                    const full = img.cloneNode();
+                    full.removeAttribute('role');
+                    full.removeAttribute('tabindex');
+                    modal.append(full);
+                    modal.onclick = () => modal.close();
+                    modal.onclose = () => modal.remove();
+                    root.append(modal);
+                    showPanel(modal);
+                };
+                img.onclick = enlarge;
+                img.onkeydown = e => {
+                    if (['Enter',' '].includes(e.key)) { e.preventDefault(); enlarge(); }
+                };
+            }
+            refresh();
             root.querySelectorAll('.lichsoma-standing-edit-image').forEach((btn) => {
                 btn.addEventListener('click', (ev) => {
                     const item = ev.currentTarget.closest('.lichsoma-standing-manager-item');
@@ -126,7 +160,7 @@ export function createStandingManagerApp(SpeakerStage) {
                         current: input.value || preview?.getAttribute('src') || this.actor.img || '',
                         callback: (path) => {
                             input.value = path;
-                            if (preview && path) preview.src = path;
+                            refresh();
                         }
                     });
                 });
@@ -138,21 +172,25 @@ export function createStandingManagerApp(SpeakerStage) {
                     const input = item?.querySelector('input');
                     const preview = item?.querySelector('img');
                     if (input) input.value = '';
-                    if (preview) preview.src = this.actor.img || 'icons/svg/mystery-man.svg';
+                    refresh();
                 });
             });
     
-            root.querySelectorAll('input').forEach((input) => {
-                input.addEventListener('input', () => {
-                    const item = input.closest('.lichsoma-standing-manager-item');
-                    const preview = item?.querySelector('img');
-                    if (preview && input.value.trim()) preview.src = input.value.trim();
-                });
+            let delay;
+            root.addEventListener('input', () => {
+                clearTimeout(delay);
+                delay = setTimeout(refresh, 180);
             });
     
-            root.querySelector('.lichsoma-standing-save-action')?.addEventListener('click', async () => {
-                await this._saveStandings();
-                await this.close({ animate: true });
+            const save = root.querySelector('.lichsoma-standing-save-action');
+            save?.addEventListener('click', async () => {
+                if (this._saving) return;
+                this._saving = save.disabled = true;
+                try {
+                    if (await this._saveStandings()) await this.close({ animate: true });
+                } finally {
+                    this._saving = save.disabled = false;
+                }
             });
     
             root.querySelector('.lichsoma-standing-cancel-action')?.addEventListener('click', () => {
@@ -175,14 +213,8 @@ export function createStandingManagerApp(SpeakerStage) {
             });
     
             try {
-                await this.actor.unsetFlag(SpeakerStage.MODULE_ID, SpeakerStage.STANDING_FLAG);
-                if (defaultPath || Object.keys(emotions).length > 0) {
-                    await this.actor.setFlag(SpeakerStage.MODULE_ID, SpeakerStage.STANDING_FLAG, {
-                        default: defaultPath,
-                        emotions
-                    });
-                }
-                Hooks.callAll('lichsomaSpeakerStageStandingsUpdated', this.actor);
+                await SpeakerStage._saveActorStandings(this.actor, defaultPath, emotions);
+                return true;
             } catch (error) {
                 console.error('LichSOMA Speaker Stage | 스탠딩 저장 실패:', error);
                 ui.notifications.error(game.i18n.localize('SPEAKERSTAGE.Standing.SaveError') || '스탠딩 저장 중 오류가 발생했습니다.');

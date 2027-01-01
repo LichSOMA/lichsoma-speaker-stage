@@ -11,7 +11,9 @@
     align-items: center;
     flex: 1;
     min-width: 0;
-    padding: 0px 4px;
+    box-sizing: border-box;
+    padding: 0 4px;
+    border: 1px solid var(--lss-ui-border, var(--color-border-light-2, #777));
     background: var(--lss-backstage-bg, var(--color-cool-5-75));
     border-radius: 4px;
     min-height: var(--lss-control-size);
@@ -77,11 +79,11 @@
     font-style: italic;
     text-align: center;
     width: 100%;
-    padding: 8px;
+    padding: 0 8px;
 }
 
 /* GM/PL stage controls share dimensions and active icon styling. */
-.lichsoma-speaker-backstage-container .backstage-toggle-btn,
+.lichsoma-speaker-backstage-container :is(.backstage-toggle-btn,.backstage-expand-btn),
 .lichsoma-speaker-selector .player-actor-toggle-btn,
 .lichsoma-speaker-selector .player-stage-toggle-btn {
     flex-shrink: 0;
@@ -89,19 +91,19 @@
     height: var(--lss-control-size);
 }
 
-.lichsoma-speaker-backstage-container .backstage-toggle-btn i,
+.lichsoma-speaker-backstage-container :is(.backstage-toggle-btn,.backstage-expand-btn) i,
 .lichsoma-speaker-selector .player-actor-toggle-btn i,
 .lichsoma-speaker-selector .player-stage-toggle-btn i {
     font-size: var(--font-size-16);
 }
 
-.lichsoma-speaker-backstage-container .backstage-toggle-btn[aria-pressed="true"] i,
+.lichsoma-speaker-backstage-container :is(.backstage-toggle-btn,.backstage-expand-btn)[aria-pressed="true"] i,
 .lichsoma-speaker-selector .player-actor-toggle-btn[aria-pressed="true"] i,
 .lichsoma-speaker-selector .player-stage-toggle-btn[aria-pressed="true"] i {
-    color: var(--lss-toggle-active-icon, var(--color-warm-1)) !important;
+    color: var(--lss-toggle-active-icon, var(--color-warm-1));
 }
 
 /* GM이 스테이지 ON + 플레이어는 OFF일 때만 전구 버튼 강조 */
 .lichsoma-speaker-selector .player-stage-toggle-btn.gm-stage-on[aria-pressed="false"] i {
-    color: var(--lss-selected-accent) !important;
+    color: var(--lss-selected-accent);
 }

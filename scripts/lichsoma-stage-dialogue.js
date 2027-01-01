@@ -1,3 +1,5 @@
+import { buildTypingPlan } from '../../lichsoma-speaker-selector/scripts/lichsoma-typing-plan.js';
+import { formatFonts } from '../../lichsoma-speaker-selector/scripts/lichsoma-font-profiles.js';
 import { ChatRubyHandler } from '../../lichsoma-speaker-selector/scripts/lichsoma-chat-handler.js';
 
 export function escapeStageHTML(value) {
@@ -34,6 +36,7 @@ export function formatStageDialogue(content) {
             [...node.childNodes].forEach(child => copy(child, parent)); return;
         }
         const element = document.createElement(tag);
+        if (node.lang && /^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(node.lang)) element.lang = node.lang;
         if (tag === 'ruby') element.className = 'lichsoma-ruby';
         if (tag === 'img') {
             element.setAttribute('src', safeStageImageSource(node.getAttribute('src')));
@@ -59,61 +62,13 @@ export function formatStageDialogue(content) {
     [...template.content.childNodes].forEach(node => copy(node, root));
     // Reuse Speaker Selector's text-node parser, including its code/link exclusions.
     ChatRubyHandler.processFormatting(root);
+    formatFonts(root,true);
     const fragment = document.createDocumentFragment();
     fragment.append(...root.childNodes);
     return fragment;
 }
 
-function graphemes(value) {
-    const text = String(value ?? '');
-    if (typeof Intl.Segmenter === 'function') {
-        return Array.from(new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(text), item => item.segment);
-    }
-    return Array.from(text);
-}
-
-/* Like the narrator, build once and progressively reveal text nodes. Ruby
- * readings reserve their full width and reveal in proportion to the base. */
 export function buildStageTypingPlan(content) {
     const fragment = typeof content === 'string' ? formatStageDialogue(content) : content;
-    const steps = [], rubies = [];
-    function walk(node, ruby = null) {
-        if (node.nodeType === Node.ELEMENT_NODE && node.localName === 'img') {
-            node.style.visibility = 'hidden';
-            steps.push({grapheme:'',reveal:()=>{node.style.visibility=''}}); return;
-        }
-        if (node.nodeType === Node.TEXT_NODE) {
-            const characters = graphemes(node.data); node.data = '';
-            characters.forEach(grapheme => {
-                const step = {grapheme, reveal:() => node.appendData(grapheme)};
-                steps.push(step); if (ruby) ruby.steps.push(step);
-            }); return;
-        }
-        if (node.nodeType === Node.ELEMENT_NODE && node.localName === 'ruby') {
-            const rt = node.querySelector(':scope > rt');
-            if (rt) {
-                const reading = graphemes(rt.textContent);
-                const shell = document.createElement('span'); shell.className = 'lichsoma-stage-ruby-reading-shell';
-                const ghost = document.createElement('span'); ghost.className = 'lichsoma-stage-ruby-reading-ghost'; ghost.textContent = reading.join('');
-                const visible = document.createElement('span'); visible.className = 'lichsoma-stage-ruby-reading-visible';
-                shell.setAttribute('aria-hidden','true'); shell.append(ghost,visible);
-                rt.replaceChildren(shell); rt.setAttribute('aria-label',reading.join(''));
-                const context = {rt,reading,visible,steps:[]}; rubies.push(context);
-                [...node.childNodes].filter(child => !['rt','rp'].includes(child.localName)).forEach(child => walk(child, context));
-                context.steps.forEach((step,index) => {
-                    const reveal = step.reveal;
-                    step.reveal = () => {
-                        reveal();
-                        const count = Math.max(1, Math.round((index+1)*reading.length/context.steps.length));
-                        visible.textContent = reading.slice(0,count).join('');
-                    };
-                }); return;
-            }
-        }
-        [...node.childNodes].forEach(child => walk(child,ruby));
-    }
-    walk(fragment);
-    return {fragment,steps,finish(){
-        rubies.forEach(({rt,reading}) => {rt.textContent=reading.join('');rt.removeAttribute('aria-label')});
-    }};
+    return buildTypingPlan(fragment, 'lichsoma-stage');
 }

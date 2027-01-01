@@ -24,6 +24,8 @@
 }
 
 :where(#lichsoma-stage-overlay) .dialogue-content ruby.lichsoma-ruby rt {
+    font-style: inherit;
+    font-weight: inherit;
     font-size: 0.6em;
     opacity: 0.8;
 }

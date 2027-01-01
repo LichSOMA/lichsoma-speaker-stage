@@ -1,104 +1,106 @@
+@import url("../lichsoma-theme-tokens.css");
+@import url("../fonts/astral/astral.css");
 /* Speaker Selector owns the body theme class. No second setting, hook, or
  * observer is needed: existing and newly opened stage UI inherit it immediately. */
-body.lichsoma-speaker-theme-dark-simple {
-    --lss-theme-bg: #0b0a13;
-    --lss-theme-surface: #242129;
-    --lss-theme-control: #302b36;
-    --lss-theme-text: #e8e5df;
-    --lss-theme-value: #e8e5df;
-    --lss-theme-placeholder: #9b939f;
-    --lss-theme-muted: #aba398;
-    --lss-theme-border: #45424c;
-    --lss-theme-accent: #b59b76;
-    --lss-theme-highlight: #f0e4c8;
-    --lss-theme-hover: #403946;
-    --lss-theme-active: #242129;
-    --lss-theme-on-accent: #0b0a13;
-    --lss-theme-danger: #ff8585;
+body.lichsoma-speaker-theme-simple-dark {
+    --lss-theme-bg: #1a1922;
+    --lss-theme-surface: var(--ls-p-dark-surface, #201e29);
+    --lss-theme-control: #25232e;
+    --lss-theme-text: var(--ls-p-dark-ink, #e8e5df);
+    --lss-theme-value: var(--ls-p-dark-ink, #e8e5df);
+    --lss-theme-placeholder: var(--ls-p-dark-muted, #b4acaa);
+    --lss-theme-muted: var(--ls-p-dark-muted, #b4acaa);
+    --lss-theme-border: #524a57;
+    --lss-theme-accent: var(--ls-p-dark-accent, #d7b78b);
+    --lss-theme-highlight: #efede9;
+    --lss-theme-hover: #40393c;
+    --lss-theme-active: #483b36;
+    --lss-theme-on-accent: #0f0e16;
+    --lss-theme-danger: #ff968d;
     --lss-theme-font: var(--font-body, var(--font-primary, Arial, sans-serif));
     --lss-theme-scheme: dark;
-    --lss-theme-dialogue: rgba(11, 10, 19, 0.85);
-    --lss-theme-standing-dialogue: rgba(11, 10, 19, 0.78);
-    --lss-theme-backstage: rgba(11, 10, 19, 0.75);
-    --lss-theme-accent-glow: rgba(181, 155, 118, 0.35);
+    --lss-theme-dialogue: #1a1922e8;
+    --lss-theme-standing-dialogue: #1a1922d9;
+    --lss-theme-backstage: #201e29d9;
+    --lss-theme-accent-glow: #d7b78b52;
     --lss-theme-name-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 body.lichsoma-speaker-theme-simple-light {
-    --lss-theme-bg: var(--speaker-light-bg, #cdd1d6);
-    --lss-theme-surface: var(--speaker-light-control, #d9dce1);
-    --lss-theme-control: var(--speaker-light-control, #d9dce1);
-    --lss-theme-text: var(--speaker-light-text, #262a32);
-    --lss-theme-value: #171b24;
-    --lss-theme-placeholder: #55566c;
-    --lss-theme-muted: var(--speaker-light-muted, #626b78);
-    --lss-theme-border: var(--speaker-light-border, #929ba8);
-    --lss-theme-accent: #526d8c;
-    --lss-theme-highlight: #344f6f;
-    --lss-theme-hover: var(--speaker-light-hover, #c3c9d2);
-    --lss-theme-active: var(--speaker-light-active, #b5becb);
-    --lss-theme-on-accent: #f4f6f8;
-    --lss-theme-danger: #b42318;
+    --lss-theme-bg: #f9fafd;
+    --lss-theme-surface: var(--ls-p-light-surface, #f4f6f9);
+    --lss-theme-control: #e8edf4;
+    --lss-theme-text: var(--ls-p-light-ink, #222b39);
+    --lss-theme-value: var(--ls-p-light-ink, #222b39);
+    --lss-theme-placeholder: var(--ls-p-light-muted, #4f6072);
+    --lss-theme-muted: var(--ls-p-light-muted, #4f6072);
+    --lss-theme-border: var(--ls-p-light-line, #9bafc4);
+    --lss-theme-accent: var(--ls-p-light-accent, #2d537c);
+    --lss-theme-highlight: #181e28;
+    --lss-theme-hover: #ccd6e2;
+    --lss-theme-active: #cedfef;
+    --lss-theme-on-accent: #ffffff;
+    --lss-theme-danger: #9f3041;
     --lss-theme-font: var(--font-body, var(--font-primary, Arial, sans-serif));
     --lss-theme-scheme: light;
-    --lss-theme-dialogue: rgba(217, 220, 225, 0.92);
-    --lss-theme-standing-dialogue: rgba(217, 220, 225, 0.92);
-    --lss-theme-backstage: rgba(217, 220, 225, 0.75);
-    --lss-theme-accent-glow: rgba(82, 109, 140, 0.35);
+    --lss-theme-dialogue: #f9fafde8;
+    --lss-theme-standing-dialogue: #f9fafdd9;
+    --lss-theme-backstage: #f4f6f9d9;
+    --lss-theme-accent-glow: #2d537c52;
     /* Names sit directly over scene art: a light outline keeps dark names legible. */
     --lss-theme-name-shadow: 0 0 2px #e1e4e8, 0 0 5px #e1e4e8;
 }
-body.lichsoma-speaker-theme-retro-terminal {
-    --lss-theme-bg: var(--speaker-terminal-bg, #050908);
-    --lss-theme-surface: #0d1b15;
-    --lss-theme-control: #0d1b15;
-    --lss-theme-text: var(--speaker-terminal-fg, #8fffc7);
-    --lss-theme-value: var(--speaker-terminal-fg, #8fffc7);
-    --lss-theme-placeholder: #5b9f83;
-    --lss-theme-muted: var(--speaker-terminal-muted, #6cb99a);
-    --lss-theme-border: var(--speaker-terminal-border, rgba(143, 255, 199, 0.3));
-    --lss-theme-accent: var(--speaker-terminal-fg, #8fffc7);
-    --lss-theme-highlight: var(--speaker-terminal-highlight, #baffdd);
-    --lss-theme-hover: var(--speaker-terminal-control-hover, #244b3a);
-    --lss-theme-active: var(--speaker-terminal-control-active, #17382b);
-    --lss-theme-on-accent: var(--speaker-terminal-bg, #050908);
-    --lss-theme-danger: #ff8585;
-    --lss-theme-font: var(--speaker-terminal-font, ui-monospace, Consolas, monospace);
+body.lichsoma-speaker-theme-terminal-green {
+    --lss-theme-bg: #0b1913;
+    --lss-theme-surface: var(--ls-p-green-surface, #10211a);
+    --lss-theme-control: #132c20;
+    --lss-theme-text: var(--ls-p-green-ink, #8fffc7);
+    --lss-theme-value: var(--ls-p-green-ink, #8fffc7);
+    --lss-theme-placeholder: var(--ls-p-green-muted, #7cc6a4);
+    --lss-theme-muted: var(--ls-p-green-muted, #7cc6a4);
+    --lss-theme-border: var(--ls-p-green-line, #386c50);
+    --lss-theme-accent: var(--ls-p-green-accent, #baffdd);
+    --lss-theme-highlight: #b1ffd8;
+    --lss-theme-hover: #2c4c3c;
+    --lss-theme-active: #1a4932;
+    --lss-theme-on-accent: #060e0c;
+    --lss-theme-danger: #ffa194;
+    --lss-theme-font: var(--speaker-terminal-font, LSSTerminal, LSSHan, monospace);
     --lss-theme-scheme: dark;
-    --lss-theme-dialogue: rgba(5, 9, 8, 0.85);
-    --lss-theme-standing-dialogue: rgba(5, 9, 8, 0.85);
-    --lss-theme-backstage: var(--speaker-terminal-control-bg, rgba(5, 9, 8, 0.75));
-    --lss-theme-accent-glow: rgba(143, 255, 199, 0.3);
-    --lss-theme-name-shadow: 0 0 5px rgba(143, 255, 199, 0.3), 2px 2px 4px #050908;
+    --lss-theme-dialogue: #0b1913e8;
+    --lss-theme-standing-dialogue: #0b1913d9;
+    --lss-theme-backstage: #10211ad9;
+    --lss-theme-accent-glow: #baffdd52;
+    --lss-theme-name-shadow: 0 0 5px rgba(143, 255, 199, 0.3), 2px 2px 4px #030806;
 }
 body.lichsoma-speaker-theme-terminal-red {
-    --lss-theme-bg: var(--speaker-terminal-bg, #0b0505);
-    --lss-theme-surface: #210e0e;
-    --lss-theme-control: #210e0e;
-    --lss-theme-text: var(--speaker-terminal-fg, #ff9b9b);
-    --lss-theme-value: #ffb8b8;
-    --lss-theme-placeholder: #b96d75;
-    --lss-theme-muted: var(--speaker-terminal-muted, #c57878);
-    --lss-theme-border: var(--speaker-terminal-border, rgba(255, 155, 155, 0.3));
-    --lss-theme-accent: var(--speaker-terminal-fg, #ff9b9b);
-    --lss-theme-highlight: var(--speaker-terminal-highlight, #ffd0d0);
-    --lss-theme-hover: var(--speaker-terminal-control-hover, #512525);
-    --lss-theme-active: var(--speaker-terminal-control-active, #3b1919);
-    --lss-theme-on-accent: var(--speaker-terminal-bg, #0b0505);
-    --lss-theme-danger: #ff8585;
-    --lss-theme-font: var(--speaker-terminal-font, ui-monospace, Consolas, monospace);
+    --lss-theme-bg: #1e0c0f;
+    --lss-theme-surface: var(--ls-p-red-surface, #251013);
+    --lss-theme-control: #311419;
+    --lss-theme-text: var(--ls-p-red-ink, #ff9b9b);
+    --lss-theme-value: var(--ls-p-red-ink, #ff9b9b);
+    --lss-theme-placeholder: var(--ls-p-red-muted, #e38f93);
+    --lss-theme-muted: var(--ls-p-red-muted, #e38f93);
+    --lss-theme-border: var(--ls-p-red-line, #763b40);
+    --lss-theme-accent: var(--ls-p-red-accent, #ffd0d0);
+    --lss-theme-highlight: #ffb9b9;
+    --lss-theme-hover: #503034;
+    --lss-theme-active: #582025;
+    --lss-theme-on-accent: #100708;
+    --lss-theme-danger: #ffd082;
+    --lss-theme-font: var(--speaker-terminal-font, LSSTerminal, LSSHan, monospace);
     --lss-theme-scheme: dark;
-    --lss-theme-dialogue: rgba(11, 5, 5, 0.85);
-    --lss-theme-standing-dialogue: rgba(11, 5, 5, 0.85);
-    --lss-theme-backstage: var(--speaker-terminal-control-bg, rgba(11, 5, 5, 0.75));
-    --lss-theme-accent-glow: rgba(255, 155, 155, 0.3);
-    --lss-theme-name-shadow: 0 0 5px rgba(255, 155, 155, 0.3), 2px 2px 4px #0b0505;
+    --lss-theme-dialogue: #1e0c0fe8;
+    --lss-theme-standing-dialogue: #1e0c0fd9;
+    --lss-theme-backstage: #251013d9;
+    --lss-theme-accent-glow: #ffd0d052;
+    --lss-theme-name-shadow: 0 0 5px rgba(255, 155, 155, 0.3), 2px 2px 4px #080304;
 }
 
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
 :where(#lichsoma-stage-overlay, .lichsoma-speaker-backstage-container,
     .lichsoma-speaker-selector .player-actor-toggle-btn, .lichsoma-speaker-selector .player-stage-toggle-btn,
     .window-header .lichsoma-standing-manage-btn:not(:where(.sheet, .sheet *)), .lichsoma-standing-manager-app,
-    .lichsoma-stage-background-setting-app, .lichsoma-speaker-stage-css-editor) {
+    .lichsoma-speaker-stage-css-editor) {
     --lss-dialogue-bg: var(--lss-theme-dialogue);
     --lss-standing-dialogue-bg: var(--lss-theme-standing-dialogue);
     --lss-dialogue-text: var(--lss-theme-text);
@@ -125,15 +127,6 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
     --lss-ui-accent: var(--lss-theme-accent);
     --lss-ui-accent-hover: var(--lss-theme-highlight);
     --lss-ui-hover-bg: var(--lss-theme-hover);
-    --lss-background-accent: var(--lss-theme-accent);
-    --lss-background-danger: var(--lss-theme-danger);
-    --lss-background-drag-glow: var(--lss-theme-accent-glow);
-    --lss-background-active-glow: var(--lss-theme-accent-glow);
-    --lss-background-control-bg: var(--lss-theme-backstage);
-    --lss-background-control-hover-bg: var(--lss-theme-hover);
-    --lss-background-control-text: var(--lss-theme-text);
-    --lss-background-delete-bg: var(--lss-theme-control);
-    --lss-background-image-text: #fff;
     --color-text-primary: var(--lss-theme-text);
     --color-text-secondary: var(--lss-theme-muted);
     --color-text-emphatic: var(--lss-theme-highlight);
@@ -161,60 +154,53 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
     color-scheme: var(--lss-theme-scheme);
 }
 
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.lichsoma-speaker-backstage-container .backstage-toggle-btn,
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.lichsoma-speaker-backstage-container :is(.backstage-toggle-btn,.backstage-expand-btn),
     .lichsoma-speaker-selector .player-actor-toggle-btn, .lichsoma-speaker-selector .player-stage-toggle-btn) {
     background: var(--lss-theme-backstage);
     color: var(--lss-theme-text);
     border-color: var(--lss-theme-border);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.lichsoma-speaker-backstage-container .backstage-toggle-btn,
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.lichsoma-speaker-backstage-container :is(.backstage-toggle-btn,.backstage-expand-btn),
     .lichsoma-speaker-selector .player-actor-toggle-btn, .lichsoma-speaker-selector .player-stage-toggle-btn):is(:hover, :focus-visible) {
     background: var(--lss-theme-hover);
     color: var(--lss-theme-highlight);
     border-color: var(--lss-theme-accent);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.lichsoma-speaker-backstage-container .backstage-toggle-btn,
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.lichsoma-speaker-backstage-container :is(.backstage-toggle-btn,.backstage-expand-btn),
     .lichsoma-speaker-selector .player-actor-toggle-btn, .lichsoma-speaker-selector .player-stage-toggle-btn)[aria-pressed="true"] {
     background: var(--lss-theme-active);
     color: var(--lss-theme-highlight);
     border-color: var(--lss-theme-accent);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-#lichsoma-stage-overlay .lichsoma-stage-bg-scene-select {
-    background: var(--lss-background-control-bg);
-    color: var(--lss-background-control-text);
-    border-color: var(--lss-ui-border);
-    font-family: var(--lss-theme-font);
-}
 
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
 :is(#lichsoma-stage-overlay .character-name, #lichsoma-stage-overlay .stage-standing-dialogue-name) {
     color: var(--lss-standing-name-text);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.lichsoma-standing-manager-app, .lichsoma-stage-background-setting-app, .lichsoma-speaker-stage-css-editor) {
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.lichsoma-standing-manager-app, .lichsoma-speaker-stage-css-editor) {
     background: var(--lss-ui-bg);
     color: var(--lss-ui-text);
     font-family: var(--lss-theme-font);
     border-color: var(--lss-ui-border);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.lichsoma-standing-manager-app, .lichsoma-stage-background-setting-app, .lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.lichsoma-standing-manager-app, .lichsoma-speaker-stage-css-editor)
 :is(.window-header, .window-content) {
     background: var(--lss-ui-bg);
     color: var(--lss-ui-text);
     border-color: var(--lss-ui-border);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(input, select, textarea, button):not(.icon, [class*="fa-"], .fas, .far, .fab, textarea[name="css"]) {
     font-family: var(--lss-theme-font);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(input, select, textarea) {
     --input-background-color: var(--lss-ui-input-bg);
     --input-text-color: var(--lss-theme-value);
@@ -228,47 +214,47 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
     border-color: var(--lss-ui-border);
     color-scheme: var(--lss-theme-scheme);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(input, textarea)::placeholder {
     color: var(--input-placeholder-color);
     opacity: 1;
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(option, optgroup) {
     background: var(--lss-ui-input-bg);
     color: var(--lss-theme-value);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(option, optgroup):disabled {
     color: var(--lss-ui-muted);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
 .application.lichsoma-standing-manager-app .window-content .lichsoma-standing-manager-actions button.lichsoma-standing-save-action {
     color: var(--lss-theme-on-accent);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
 .lichsoma-speaker-stage-css-editor :is(textarea[name="css"], .CodeMirror, .CodeMirror-gutters) {
     background: var(--lss-ui-input-bg);
     color: var(--lss-ui-text);
     border-color: var(--lss-ui-border);
     font-family: var(--lss-code-font);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
 .lichsoma-speaker-stage-css-editor .CodeMirror-linenumber {
     color: var(--lss-ui-muted);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
 .lichsoma-speaker-stage-css-editor .CodeMirror-cursor {
     border-left-color: var(--lss-ui-text);
 }
 
 /* Native button skins reset inherited tokens locally. Owned editor controls
  * must retain the Stage palette even when the core application skin is light. */
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(button, a.button) {
     --button-background-color: var(--lss-theme-control);
     --button-text-color: var(--lss-theme-text);
@@ -278,17 +264,352 @@ body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-ligh
     --button-hover-border-color: var(--lss-theme-accent);
     --button-focus-outline-color: var(--lss-theme-accent);
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(button, a.button):is(.plain, .inline-control):not(.ui-control) {
     --button-background-color: transparent;
     --button-border-color: transparent;
     --button-hover-background-color: transparent;
     --button-hover-border-color: transparent;
 }
-body:is(.lichsoma-speaker-theme-dark-simple, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-retro-terminal, .lichsoma-speaker-theme-terminal-red)
-:is(.application.lichsoma-standing-manager-app, .application.lichsoma-stage-background-setting-app, .application.lichsoma-speaker-stage-css-editor)
+body:is(.lichsoma-speaker-theme-simple-dark, .lichsoma-speaker-theme-gothic-horror, .lichsoma-speaker-theme-fantasy, .lichsoma-speaker-theme-simple-light, .lichsoma-speaker-theme-detective, .lichsoma-speaker-theme-neon, .lichsoma-speaker-theme-terminal-green, .lichsoma-speaker-theme-terminal-red, .lichsoma-speaker-theme-orbital)
+:is(.application.lichsoma-standing-manager-app, .application.lichsoma-speaker-stage-css-editor)
 .window-content :is(button, a.button):is(:disabled, [aria-disabled="true"]) {
     --button-text-color: var(--lss-theme-muted);
     --button-hover-text-color: var(--lss-theme-muted);
 }
+
+body.lichsoma-speaker-theme-orbital {
+  --lss-theme-bg: #101f32;
+  --lss-theme-surface: var(--ls-p-orbital-surface, #12243a);
+  --lss-theme-control: #182e48;
+  --lss-theme-text: var(--ls-p-orbital-ink, #e4f5ff);
+  --lss-theme-value: var(--ls-p-orbital-ink, #e4f5ff);
+  --lss-theme-placeholder: var(--ls-p-orbital-muted, #adcbe0);
+  --lss-theme-muted: var(--ls-p-orbital-muted, #adcbe0);
+  --lss-theme-border: var(--ls-p-orbital-line, #416584);
+  --lss-theme-accent: var(--ls-p-orbital-accent, #a2f3ff);
+  --lss-theme-highlight: #ecf8ff;
+  --lss-theme-hover: #2d4c63;
+  --lss-theme-active: #204663;
+  --lss-theme-on-accent: #0a1626;
+  --lss-theme-danger: #ff988b;
+  --lss-theme-font: var(--font-body, system-ui, sans-serif);
+  --lss-theme-scheme: dark;
+  --lss-theme-dialogue: #101f32e8;
+  --lss-theme-standing-dialogue: #101f32d9;
+  --lss-theme-backstage: #12243ad9;
+  --lss-theme-accent-glow: #a2f3ff52;
+  --lss-theme-name-shadow: 0 1px 4px #081120, 0 0 5px #081120;
+}
+
+/* Gothic Horror and Wizard’s Grimoire */
+body.lichsoma-speaker-theme-gothic-horror {
+  --lss-theme-bg: #191a21;
+  --lss-theme-surface: var(--ls-p-gothic-surface, #22232c);
+  --lss-theme-control: #292731;
+  --lss-theme-text: var(--ls-p-gothic-ink, #e4e3e3);
+  --lss-theme-value: var(--ls-p-gothic-ink, #e4e3e3);
+  --lss-theme-placeholder: var(--ls-p-gothic-muted, #b1afb9);
+  --lss-theme-muted: var(--ls-p-gothic-muted, #b1afb9);
+  --lss-theme-border: var(--ls-p-gothic-line, #565662);
+  --lss-theme-accent: var(--ls-p-gothic-accent, #c5c7d2);
+  --lss-theme-hover: #492534;
+  --lss-theme-active: #711b32;
+  --lss-theme-danger: #ff8994;
+  --lss-theme-scheme: dark;
+  --lss-theme-highlight: #ecebeb;
+  --lss-theme-on-accent: #101116;
+  --lss-theme-font: var(--font-body, sans-serif);
+  --lss-theme-dialogue: #191a21e8;
+  --lss-theme-standing-dialogue: #191a21d9;
+  --lss-theme-backstage: #22232cd9;
+  --lss-theme-accent-glow: #c5c7d252;
+}
+body.lichsoma-speaker-theme-fantasy {
+  --lss-theme-bg: #1d1930;
+  --lss-theme-surface: var(--ls-p-fantasy-surface, #241f39);
+  --lss-theme-control: #302d45;
+  --lss-theme-text: var(--ls-p-fantasy-ink, #ece8f7);
+  --lss-theme-value: var(--ls-p-fantasy-ink, #ece8f7);
+  --lss-theme-placeholder: var(--ls-p-fantasy-muted, #c1b9d3);
+  --lss-theme-muted: var(--ls-p-fantasy-muted, #c1b9d3);
+  --lss-theme-border: var(--ls-p-fantasy-line, #686487);
+  --lss-theme-accent: var(--ls-p-fantasy-accent, #84ecdd);
+  --lss-theme-hover: #3d4a5c;
+  --lss-theme-active: #204950;
+  --lss-theme-danger: #ff9fab;
+  --lss-theme-scheme: dark;
+  --lss-theme-highlight: #f2eff9;
+  --lss-theme-on-accent: #131022;
+  --lss-theme-font: var(--font-body, sans-serif);
+  --lss-theme-dialogue: #1d1930e8;
+  --lss-theme-standing-dialogue: #1d1930d9;
+  --lss-theme-backstage: #241f39d9;
+  --lss-theme-accent-glow: #84ecdd52;
+}
+
+body.lichsoma-speaker-theme-gothic-horror #lichsoma-stage-overlay :is(.character-name, .stage-standing-dialogue-name) {
+  --lss-name-tail: var(--ls-font-gothic, LichRoh), LichBoku, LichBakudai, var(--font-body, sans-serif);
+  font-family: var(--lss-name-tail);
+  font-synthesis: none;
+}
+
+body.lichsoma-speaker-theme-fantasy #lichsoma-stage-overlay :is(.character-name, .stage-standing-dialogue-name) {
+  --lss-name-tail: var(--ls-font-fantasy, LSAstral), var(--ls-astral-han, LSAstralKR), var(--font-body, sans-serif);
+  font-family: var(--lss-name-tail);
+  font-synthesis: none;
+}
+
+/* Shared title faces. Each package also works on its own. */
+@font-face {
+  font-family: LichBakudai;
+  src: url("../fonts/titles/bakudai.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+3400-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+@font-face {
+  font-family: LichRoh;
+  src: url("../fonts/titles/roh.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0020-024F, U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: LichBoku;
+  src: url("../fonts/titles/yujiboku.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+31F0-31FF, U+FF61-FF9F;
+}
+
+/* Button palette v3 — scoped to this package, including offline SVG brush fills. */
+body.lichsoma-speaker-theme-simple-dark :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #25232e;
+  --lsb-over: #40393c;
+  --lsb-chosen: #483b36;
+  --lsb-ink: var(--ls-p-dark-ink, #e8e5df);
+  --lsb-halo: var(--ls-p-dark-accent, #d7b78b);
+  --lsb-line: #524a57;
+  --lsb-off: #1a1922;
+  --lsb-dim: var(--ls-p-dark-muted, #b4acaa);
+  --lsb-faint: #524a57;
+}
+body.lichsoma-speaker-theme-simple-light :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #e8edf4;
+  --lsb-over: #ccd6e2;
+  --lsb-chosen: #cedfef;
+  --lsb-ink: var(--ls-p-light-ink, #222b39);
+  --lsb-halo: var(--ls-p-light-accent, #2d537c);
+  --lsb-line: var(--ls-p-light-line, #9bafc4);
+  --lsb-off: #f9fafd;
+  --lsb-dim: var(--ls-p-light-muted, #4f6072);
+  --lsb-faint: var(--ls-p-light-line, #9bafc4);
+}
+body.lichsoma-speaker-theme-terminal-green :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #132c20;
+  --lsb-over: #2c4c3c;
+  --lsb-chosen: #1a4932;
+  --lsb-ink: var(--ls-p-green-ink, #8fffc7);
+  --lsb-halo: var(--ls-p-green-accent, #baffdd);
+  --lsb-line: var(--ls-p-green-line, #386c50);
+  --lsb-off: #0b1913;
+  --lsb-dim: var(--ls-p-green-muted, #7cc6a4);
+  --lsb-faint: var(--ls-p-green-line, #386c50);
+}
+body.lichsoma-speaker-theme-terminal-red :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #311419;
+  --lsb-over: #503034;
+  --lsb-chosen: #582025;
+  --lsb-ink: var(--ls-p-red-ink, #ff9b9b);
+  --lsb-halo: var(--ls-p-red-accent, #ffd0d0);
+  --lsb-line: var(--ls-p-red-line, #763b40);
+  --lsb-off: #1e0c0f;
+  --lsb-dim: var(--ls-p-red-muted, #e38f93);
+  --lsb-faint: var(--ls-p-red-line, #763b40);
+}
+body.lichsoma-speaker-theme-orbital :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #182e48;
+  --lsb-over: #2d4c63;
+  --lsb-chosen: #204663;
+  --lsb-ink: var(--ls-p-orbital-ink, #e4f5ff);
+  --lsb-halo: var(--ls-p-orbital-accent, #a2f3ff);
+  --lsb-line: var(--ls-p-orbital-line, #416584);
+  --lsb-off: #101f32;
+  --lsb-dim: var(--ls-p-orbital-muted, #adcbe0);
+  --lsb-faint: var(--ls-p-orbital-line, #416584);
+}
+body.lichsoma-speaker-theme-gothic-horror :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%23501528' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%23501528' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%23501528' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%23501528' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%23501528' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%23501528' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%23501528' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%23501528' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%23501528' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%23501528' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%23501528' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%23501528' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%23501528' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%23501528' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%23501528' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%23501528' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%23501528' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%23501528' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%23501528' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%23501528' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%23501528' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%23501528' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%23501528' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%23501528' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%23501528' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%23501528' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%23501528' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%23501528' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%23501528' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%23501528' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%23501528' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%23501528' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%23501528' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%23501528' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%23501528' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%23501528' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%23501528' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%23501528' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%23501528' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-over: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%239e1e3b' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%239e1e3b' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%239e1e3b' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%239e1e3b' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%239e1e3b' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%239e1e3b' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%239e1e3b' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-chosen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%23711b32' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%23711b32' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%23711b32' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%23711b32' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%23711b32' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%23711b32' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%23711b32' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%23711b32' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%23711b32' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%23711b32' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%23711b32' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%23711b32' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%23711b32' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%23711b32' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%23711b32' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%23711b32' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%23711b32' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%23711b32' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%23711b32' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%23711b32' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%23711b32' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%23711b32' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%23711b32' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%23711b32' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%23711b32' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%23711b32' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%23711b32' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%23711b32' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%23711b32' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%23711b32' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%23711b32' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%23711b32' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%23711b32' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%23711b32' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%23711b32' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%23711b32' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%23711b32' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%23711b32' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%23711b32' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-ink: var(--ls-p-gothic-ink, #e4e3e3);
+  --lsb-halo: #ff8994;
+  --lsb-line: #00000000;
+  --lsb-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='48' viewBox='0 0 256 48' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M19.8 14 Q126 15 229.6 12' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M7.6 19 Q126 21 241.6 17' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M22.3 10 Q126 10 246.2 12' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M22.1 15 Q126 16 247.2 14' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M5.1 15 Q126 15 239.2 17' stroke='%23361722' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M4.5 30 Q126 31 237.8 30' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M20.0 12 Q126 9 246.4 12' stroke='%23361722' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M17.6 8 Q126 6 229.0 6' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M13.5 41 Q126 39 239.2 42' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M20.1 15 Q126 16 243.2 16' stroke='%23361722' stroke-opacity='.8' stroke-width='3'/%3E%3Cpath d='M29.3 36 Q126 37 229.2 35' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.2 4 Q126 5 224.6 4' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M24.5 41 Q126 42 232.2 40' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M27.4 13 Q126 10 231.0 12' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M22.5 41 Q126 39 243.2 40' stroke='%23361722' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.7 11 Q126 13 238.8 10' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M10.4 13 Q126 14 246.0 12' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M11.6 22 Q126 18 252.4 23' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M23.8 32 Q126 34 234.6 31' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M15.8 32 Q126 32 247.6 33' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M23.1 31 Q126 33 230.2 33' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M28.9 40 Q126 41 232.8 39' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M10.0 34 Q126 30 233.4 35' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M26.0 9 Q126 9 240.6 8' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M18.9 20 Q126 17 240.2 19' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M20.3 21 Q126 18 244.8 23' stroke='%23361722' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M27.5 41 Q126 43 233.2 41' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M20.5 41 Q126 39 239.2 40' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M19.6 38 Q126 37 237.0 37' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M7.8 29 Q126 27 240.4 31' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M27.4 13 Q126 15 232.0 15' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M17.3 36 Q126 34 239.2 37' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M9.6 27 Q126 29 236.6 26' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M12.6 24 Q126 22 235.4 23' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M19.3 36 Q126 32 232.2 34' stroke='%23361722' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M16.8 29 Q126 25 244.4 31' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M30.0 9 Q126 9 241.6 7' stroke='%23361722' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M20.2 28 Q126 30 243.0 27' stroke='%23361722' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M18.2 39 Q126 41 244.4 37' stroke='%23361722' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20.6 19 Q126 21 232.6 20' stroke='%23361722' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M9.3 10 Q126 10 238.2 9' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M14.2 18 Q126 16 239.0 17' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M22.0 37 Q126 36 226.6 39' stroke='%23361722' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M5.8 17 Q126 17 248.4 17' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M20.6 19 Q126 19 243.6 17' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M17.2 39 Q126 41 240.4 37' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M16.9 40 Q126 36 243.8 38' stroke='%23361722' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M26.0 37 Q126 33 237.6 37' stroke='%23361722' stroke-opacity='.7' stroke-width='4'/%3E%3Cpath d='M31.5 41 Q126 41 227.2 43' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M9.4 33 Q126 30 241.0 34' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M20.8 3 Q126 3 240.0 5' stroke='%23361722' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M13.6 22 Q126 23 240.4 20' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M15.3 36 Q126 35 227.2 36' stroke='%23361722' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M18.2 7 Q126 3 240.4 5' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M4.2 18 Q126 17 234.0 18' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M13.4 13 Q126 10 233.0 12' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M4.2 28 Q126 29 237.0 28' stroke='%23361722' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M26.4 33 Q126 30 242.0 33' stroke='%23361722' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M15.7 11 Q126 10 243.8 10' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M27.9 6 Q126 6 231.8 7' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M16.6 38 Q126 39 234.0 39' stroke='%23361722' stroke-opacity='.3' stroke-width='3'/%3E%3Cpath d='M2.0 23 Q126 22 242.0 24' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M31.2 7 Q126 5 236.4 6' stroke='%23361722' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M13.2 28 Q126 28 243.0 26' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M12.6 19 Q126 21 242.6 17' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M16.3 21 Q126 18 239.8 23' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M8.6 27 Q126 23 248.6 25' stroke='%23361722' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M14.2 18 Q126 14 240.0 18' stroke='%23361722' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M16.3 36 Q126 34 242.2 34' stroke='%23361722' stroke-opacity='.6' stroke-width='4'/%3E%3Cpath d='M20.0 34 Q126 35 237.4 32' stroke='%23361722' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M23.2 42 Q126 43 243.6 40' stroke='%23361722' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M22.6 27 Q126 29 251.6 25' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M1.0 23 Q126 25 245.0 25' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M21.6 38 Q126 40 238.0 40' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M15.8 43 Q126 44 230.0 44' stroke='%23361722' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M10.2 18 Q126 16 233.0 20' stroke='%23361722' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M15.8 17 Q126 14 242.4 16' stroke='%23361722' stroke-opacity='.4' stroke-width='1'/%3E%3Cpath d='M16.6 8 Q126 10 235.0 7' stroke='%23361722' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M15.6 38 Q126 39 226.0 39' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M11.6 19 Q126 20 242.6 20' stroke='%23361722' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M9.4 33 Q126 29 232.0 31' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M12.5 41 Q126 43 232.2 42' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M7.7 11 Q126 11 234.8 13' stroke='%23361722' stroke-opacity='.3' stroke-width='4'/%3E%3Cpath d='M19.8 43 Q126 40 231.0 44' stroke='%23361722' stroke-opacity='.8' stroke-width='4'/%3E%3Cpath d='M12.0 37 Q126 38 231.6 39' stroke='%23361722' stroke-opacity='.6' stroke-width='3'/%3E%3Cpath d='M17.5 5 Q126 1 225.2 7' stroke='%23361722' stroke-opacity='.8' stroke-width='1'/%3E%3Cpath d='M22.9 20 Q126 17 243.2 22' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M19.0 37 Q126 39 242.6 38' stroke='%23361722' stroke-opacity='.8' stroke-width='2'/%3E%3Cpath d='M23.0 34 Q126 35 243.4 33' stroke='%23361722' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M21.2 18 Q126 16 235.0 18' stroke='%23361722' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M10.3 25 Q126 23 234.8 23' stroke='%23361722' stroke-opacity='.4' stroke-width='4'/%3E%3Cpath d='M26.4 33 Q126 32 248.0 34' stroke='%23361722' stroke-opacity='.7' stroke-width='1'/%3E%3Cpath d='M13 38q90 -3 200 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M54 16q90 -3 192 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 14q90 -3 189 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 45q90 -3 169 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 39q90 -3 165 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M97 42q90 -3 126 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M4 13q90 -3 229 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 23q90 -3 128 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M66 2q90 -3 187 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 20q90 -3 177 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 35q90 -3 157 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M35 31q90 -3 196 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M22 36q90 -3 152 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M15 25q90 -3 142 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M65 45q90 -3 179 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M67 34q90 -3 117 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M44 23q90 -3 184 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 30q90 -3 182 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M55 28q90 -3 144 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 35q90 -3 142 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 17q90 -3 112 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M40 18q90 -3 150 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M80 11q90 -3 170 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M85 45q90 -3 87 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M3 44q90 -3 222 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M36 3q90 -3 148 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M2 30q90 -3 210 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M94 22q90 -3 101 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 45q90 -3 184 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M38 40q90 -3 155 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M57 2q90 -3 193 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 44q90 -3 199 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M93 27q90 -3 159 -3' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M96 40q90 -3 72 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M83 4q90 -3 140 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M45 34q90 -3 151 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M46 16q90 -3 131 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M13 5q90 -3 231 0' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M48 24q90 -3 134 1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M30 35q90 -3 139 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M7 37q90 -3 237 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 7q90 -3 111 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M99 39q90 -3 92 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M60 41q90 -3 117 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M71 38q90 -3 138 -1' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M70 31q90 -3 135 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M98 14q90 -3 143 2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3Cpath d='M18 13q90 -3 184 -2' stroke='%23361722' stroke-width='.8' opacity='.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --lsb-dim: var(--ls-p-gothic-muted, #b1afb9);
+  --lsb-faint: #00000000;
+}
+body.lichsoma-speaker-theme-fantasy :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #302d45;
+  --lsb-over: #3d4a5c;
+  --lsb-chosen: #204950;
+  --lsb-ink: var(--ls-p-fantasy-ink, #ece8f7);
+  --lsb-halo: var(--ls-p-fantasy-accent, #84ecdd);
+  --lsb-line: var(--ls-p-fantasy-line, #686487);
+  --lsb-off: #1d1930;
+  --lsb-dim: var(--ls-p-fantasy-muted, #c1b9d3);
+  --lsb-faint: var(--ls-p-fantasy-line, #686487);
+}
+@layer reset {
+  :is(body.lichsoma-speaker-theme-simple-dark,
+    body.lichsoma-speaker-theme-simple-light, body.lichsoma-speaker-theme-detective, body.lichsoma-speaker-theme-neon,
+    body.lichsoma-speaker-theme-terminal-green,
+    body.lichsoma-speaker-theme-terminal-red,
+    body.lichsoma-speaker-theme-orbital,
+    body.lichsoma-speaker-theme-gothic-horror,
+    body.lichsoma-speaker-theme-fantasy) :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+    & :is(button,a.button,.ui-control,.header-control,nav.tabs [data-tab],[role=tab],.backstage-toggle-btn,.backstage-expand-btn):not(.lp-templates button,.lp-person,.lp-brand,.lp-face,.lp-pin,.lp-map-pin,.lp-scene-card,.lp-portrait,.lp-image,.lp-marker,.lp-card,.ldc-ticket,.macro,.folder-header,.actor-portrait,.portrait,.stage-character,.item-image,.color-picker,.file,.editor-content *,[contenteditable=true] *) {
+      --lsb-filter: initial;
+      --lsb-fill: var(--lsb-idle);
+      --lsb-glow: 0%;
+      --lsb-text: var(--lsb-ink);
+      --lsb-edge: var(--lsb-line);
+      &:where(.header-control,.icon,.taskbar-icon-btn,.taskbar-show-hotbar-btn,.player-list-toggle,.system-menu-btn,.system-menu-favorite-item,.page-heading) {
+        --lsb-fill: transparent;
+        --lsb-edge: transparent;
+      }
+      &:where(.default,[autofocus],.lp-primary,.primary,.save-css,.lss-font-editor [data-save]) { --lsb-glow: 56%; }
+      &:where(.active,.is-active,.selected,[aria-pressed=true],[aria-selected=true],[aria-current=true],:where(li.active) > .page-heading,[aria-current=page],.is-selected) {
+        --lsb-fill: var(--lsb-chosen);
+        --lsb-glow: 36%;
+      }
+      &:hover:not(:disabled,[disabled],[aria-disabled=true],.disabled) {
+        --lsb-fill: var(--lsb-over);
+        --lsb-glow: 44%;
+      }
+      &:focus-visible:not([aria-disabled=true],.disabled) { --lsb-glow: 78%; }
+      &:is(:disabled,[disabled],[aria-disabled=true],.disabled) {
+        --lsb-fill: var(--lsb-off);
+        --lsb-text: var(--lsb-dim);
+        --lsb-edge: var(--lsb-faint);
+        --lsb-glow: 0%;
+        opacity: 1 !important;
+        --lsb-filter: none;
+        cursor: not-allowed !important;
+      }
+      &, &:is(:hover,:focus,:focus-visible,:active,.active,.selected,[aria-current=true],[aria-pressed=true],:disabled,[aria-disabled=true],.disabled) {
+        background: var(--lsb-fill) !important;
+        border-color: var(--lsb-edge) !important;
+        color: var(--lsb-text) !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        outline: none !important;
+        filter: var(--lsb-filter, drop-shadow(0 0 4px color-mix(in srgb,var(--lsb-halo) var(--lsb-glow),transparent))) !important;
+        transition: background-color .14s, color .14s, filter .14s;
+      }
+      @media (forced-colors: active) { &:focus-visible { outline: 2px solid Highlight !important; } }
+    }
+  }
+}
+
+/* Keep the illustration on the outer edge, behind the dialogue text. */
+body.lichsoma-speaker-theme-gothic-horror #lichsoma-stage-overlay {
+    --lss-art: url("../../lichsoma-speaker-selector/styles/chronicle/wash.svg");
+}
+body.lichsoma-speaker-theme-fantasy #lichsoma-stage-overlay {
+    --lss-art: url("../../lichsoma-speaker-selector/styles/chronicle/ether.svg");
+}
+body:is(.lichsoma-speaker-theme-gothic-horror,.lichsoma-speaker-theme-fantasy)
+#lichsoma-stage-overlay .stage-standing-dialogue-box {
+    isolation: isolate;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--lss-theme-accent) 32%,transparent);
+}
+#lichsoma-stage-overlay .stage-standing-dialogue-box::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:var(--lss-art,none) right center / auto 100% no-repeat;
+    mask-image:linear-gradient(to right,transparent 25%,black);
+    opacity:.6;
+}
+
+body.lichsoma-speaker-theme-detective {
+    --lss-theme-bg: var(--ls-p-detective-panel, #f6efdc);
+    --lss-theme-surface: var(--ls-p-detective-surface, #eee4cd);
+    --lss-theme-control: #e7dbc0;
+    --lss-theme-text: var(--ls-p-detective-ink, #202d40);
+    --lss-theme-value: var(--ls-p-detective-ink, #202d40);
+    --lss-theme-placeholder: var(--ls-p-detective-muted, #625748);
+    --lss-theme-muted: var(--ls-p-detective-muted, #625748);
+    --lss-theme-border: var(--ls-p-detective-line, #ab9876);
+    --lss-theme-accent: var(--ls-p-detective-accent, #883529);
+    --lss-theme-highlight: #18273b;
+    --lss-theme-hover: #dccbaa;
+    --lss-theme-active: #d6bf96;
+    --lss-theme-on-accent: #fff9eb;
+    --lss-theme-danger: #922c29;
+    --lss-theme-font: var(--font-body, var(--font-primary, Arial, sans-serif));
+    --lss-theme-scheme: light;
+    --lss-theme-dialogue: #f6efdce8;
+    --lss-theme-standing-dialogue: #f6efdcd9;
+    --lss-theme-backstage: #eee4cdd9;
+    --lss-theme-accent-glow: #88352952;
+    
+    --lss-theme-name-shadow: 0 0 2px #f2e7cf, 0 0 5px #f2e7cf;
+}
+body.lichsoma-speaker-theme-neon {
+    --lss-theme-bg: var(--ls-p-neon-panel, #1a1231);
+    --lss-theme-surface: var(--ls-p-neon-surface, #201637);
+    --lss-theme-control: #30214a;
+    --lss-theme-text: var(--ls-p-neon-ink, #f6efff);
+    --lss-theme-value: var(--ls-p-neon-ink, #f6efff);
+    --lss-theme-placeholder: var(--ls-p-neon-muted, #c6b7dc);
+    --lss-theme-muted: var(--ls-p-neon-muted, #c6b7dc);
+    --lss-theme-border: var(--ls-p-neon-line, #70528c);
+    --lss-theme-accent: var(--ls-p-neon-accent, #61f4ff);
+    --lss-theme-highlight: #fcf5ff;
+    --lss-theme-hover: #42265d;
+    --lss-theme-active: #542266;
+    --lss-theme-on-accent: #160f29;
+    --lss-theme-danger: #ff8ca8;
+    --lss-theme-font: var(--font-body, var(--font-primary, Arial, sans-serif));
+    --lss-theme-scheme: dark;
+    --lss-theme-dialogue: #1a1231e8;
+    --lss-theme-standing-dialogue: #1a1231d9;
+    --lss-theme-backstage: #201637d9;
+    --lss-theme-accent-glow: #61f4ff52;
+    
+    --lss-theme-name-shadow: 0 0 2px #120825, 0 0 5px #120825;
+}
+body.lichsoma-speaker-theme-detective :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #e7dbc0;
+  --lsb-over: #dccbaa;
+  --lsb-chosen: #d6bf96;
+  --lsb-ink: var(--ls-p-detective-ink, #202d40);
+  --lsb-halo: var(--ls-p-detective-accent, #883529);
+  --lsb-line: var(--ls-p-detective-line, #ab9876);
+  --lsb-off: var(--ls-p-detective-panel, #f6efdc);
+  --lsb-dim: var(--ls-p-detective-muted, #625748);
+  --lsb-faint: var(--ls-p-detective-line, #ab9876);
+}
+body.lichsoma-speaker-theme-neon :is(#lichsoma-stage-overlay,.lichsoma-speaker-backstage-container,.lichsoma-standing-manager-app,.lichsoma-speaker-stage-css-editor,#lichsoma-stage-typography) {
+  --lsb-idle: #30214a;
+  --lsb-over: #42265d;
+  --lsb-chosen: #542266;
+  --lsb-ink: var(--ls-p-neon-ink, #f6efff);
+  --lsb-halo: var(--ls-p-neon-accent, #61f4ff);
+  --lsb-line: var(--ls-p-neon-line, #70528c);
+  --lsb-off: var(--ls-p-neon-panel, #1a1231);
+  --lsb-dim: var(--ls-p-neon-muted, #c6b7dc);
+  --lsb-faint: var(--ls-p-neon-line, #70528c);
+}
+
+/* The selector supplies the display face. Stage profile overrides remain authoritative. */
+body:is(.lichsoma-speaker-theme-neon,.lichsoma-speaker-theme-orbital,.lichsoma-speaker-theme-detective) #lichsoma-stage-overlay :is(.character-name,.stage-standing-dialogue-name) {
+  --lss-name-tail:var(--ls-ui-title,var(--font-body,sans-serif));
+  font-family:var(--lss-name-tail);
+}
+
+/* Detective • aged paper, behind content and controls. */
+body.lichsoma-speaker-theme-detective :is(#lichsoma-stage-overlay .stage-standing-dialogue-box,#lichsoma-stage-overlay .stage-dialogue-box,.lichsoma-speaker-backstage-container .window-header) {background-image:linear-gradient(#f6efdcad,#f6efdcad),url("./paper/casefile.svg");background-size:cover;background-position:center;}

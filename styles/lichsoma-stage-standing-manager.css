@@ -1,3 +1,4 @@
+/* !important 유지 사유 — 다른 시스템의 레거시 시트 헤더와 호환 / 별도 렌더링에서 우선순위 충돌 */
 /* 액터 시트 헤더 스탠딩 관리 버튼 */
 .window-header .lichsoma-standing-manage-btn {
     width: auto;
@@ -43,7 +44,8 @@
 
 /* 스탠딩 관리 창 */
 .application.lichsoma-standing-manager-app {
-    min-width: 520px;
+    min-width: min(520px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
     min-height: 400px;
 }
 
@@ -126,6 +128,8 @@
 }
 
 :where(.lichsoma-standing-manager-app) .lichsoma-standing-manager-item-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -179,6 +183,7 @@
 }
 
 :where(.lichsoma-standing-manager-app) .lichsoma-standing-manager-actions {
+    flex-wrap: wrap;
     display: flex;
     justify-content: flex-end;
     gap: 8px;
@@ -187,6 +192,11 @@
 }
 
 :where(.lichsoma-standing-manager-app) .lichsoma-standing-manager-actions button {
+    font-family: inherit;
+    line-height: 1.35;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -202,8 +212,8 @@
 }
 
 :where(.lichsoma-standing-manager-app) .lichsoma-standing-save-action {
-    background: var(--lss-ui-accent, var(--color-primary, #4a90e2)) !important;
-    border-color: var(--lss-ui-accent, var(--color-primary, #4a90e2)) !important;
+    background: var(--lss-ui-accent, var(--color-primary, #4a90e2));
+    border-color: var(--lss-ui-accent, var(--color-primary, #4a90e2));
 }
 
 :where(.lichsoma-standing-manager-app) .lichsoma-standing-save-action:hover {
@@ -215,3 +225,8 @@
     border-color: var(--lss-ui-accent, var(--color-primary, #4a90e2));
     color: var(--lss-ui-accent, var(--color-primary, #4a90e2));
 }
+
+.lichsoma-standing-manager-item img[role=button] { cursor:zoom-in; }
+dialog.lichsoma-standing-preview { padding:8px; border:0; border-radius:8px; background:#181821; cursor:zoom-out; }
+dialog.lichsoma-standing-preview::backdrop { background:#0009; }
+dialog.lichsoma-standing-preview img { display:block; width:auto; height:auto; max-width:85vw; max-height:82vh; object-fit:contain; }
